@@ -8,7 +8,7 @@ Facilities can eventually be searched by information such as location, facility 
 
 ## Project Status
 
-The approved Stage 1 logical schema has been translated into MySQL 8.4 table-creation scripts with primary keys, foreign keys, constraints, and indexes.
+The approved logical schema has been translated into MySQL 8.4 scripts and populated with a small fictional Stage 3 development dataset.
 
 Completed so far:
 
@@ -30,10 +30,13 @@ Completed so far:
 - Stage 2 MySQL 8.4 database-creation and table-creation scripts
 - Stage 2 primary keys, foreign keys, checks, unique rules, and search indexes
 - Local-development database reset instructions
+- Stage 3 fictional Organizations, Facilities, Facility Areas, and supporting Evidence
+- Manually assigned explainable sample Opportunity Scores
+- Fictional Vendor, User, and Saved Lead records
+- Read-only sample-data validation queries
 
 Currently being planned:
 
-- Sample database records
 - Server-rendered search results
 - Database filtering and sorting
 - Reusable HTML templates
@@ -106,7 +109,13 @@ turf-facility-finder/
 │   │   ├── 005_create_vendor_tables.sql
 │   │   └── 006_create_indexes.sql
 │   ├── seeds/
+│   │   ├── 001_facility_types.sql
+│   │   ├── 002_sample_facilities.sql
+│   │   ├── 003_sample_evidence.sql
+│   │   ├── 004_sample_opportunity_scores.sql
+│   │   └── 005_sample_vendor_data.sql
 │   ├── verifications/
+│   │   └── verify_sample_data.sql
 │   ├── reset_database.sql
 │   └── README.md
 ├── index.html

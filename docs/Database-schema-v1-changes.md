@@ -2,6 +2,28 @@
 
 This file is a short history of the decisions made while revising the first database draft.
 
+## Stage 3 Fictional Development Data
+
+### What changed
+
+- Added six Facility Types and four reusable fictional Data Sources.
+- Added three fictional Organizations, six fictional Facilities, six unique Addresses, ten Facility Areas, and three general Contacts.
+- Added fourteen fictional Evidence records.
+- Added six manually assigned Opportunity Scores and twenty Evidence-linked Score Reasons.
+- Added one fictional Vendor, one fictional User, one Vendor User relationship, and two Saved Leads.
+- Added read-only count, relationship, score-alignment, and duplicate checks.
+- Documented the reset, schema, seed, and validation execution order.
+
+### Scope confirmation
+
+- Every Stage 3 record is fictional and safe for local development.
+- No real business listing, personal data, review quote, or private address was used.
+- No scraping, API import, CSV import, or data-cleaning workflow was used.
+- Scores were assigned manually for development testing; no automated scoring was implemented.
+- No Node.js, Express, EJS, authentication workflow, or Stage 4 backend work was started.
+
+---
+
 ## Stage 2 MySQL Implementation
 
 ### What changed

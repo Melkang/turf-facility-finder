@@ -1,0 +1,221 @@
+-- Turf Facility Finder
+-- Stage 3 fictional Evidence records.
+-- Development IDs: evidence 7001-7014.
+
+USE turf_facility_finder;
+
+START TRANSACTION;
+
+INSERT INTO evidence (
+    evidence_id,
+    facility_id,
+    facility_area_id,
+    data_source_id,
+    evidence_type,
+    description,
+    source_url,
+    confidence_score,
+    observed_at,
+    collected_at,
+    created_at,
+    updated_at
+)
+VALUES
+    (
+        7001,
+        4001,
+        5001,
+        1201,
+        'website',
+        'Fictional facility page describes a large fenced outdoor grass play yard.',
+        'https://keystonecanine.example/allentown/play-yard',
+        90.00,
+        '2026-06-10 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7002,
+        4001,
+        5001,
+        1204,
+        'review',
+        'Fictional review summary notes muddy conditions after rainfall.',
+        'https://reviews.example/keystone-allentown',
+        75.00,
+        '2026-05-20 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7003,
+        4001,
+        NULL,
+        1202,
+        'business_listing',
+        'Fictional listing groups the Allentown, Easton, and Bethlehem locations.',
+        'https://maps.example/keystone-allentown',
+        85.00,
+        '2026-07-01 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7004,
+        4002,
+        5003,
+        1203,
+        'satellite_image',
+        'Manual aerial review estimates a fenced 8,500-square-foot mixed-surface run.',
+        NULL,
+        80.00,
+        '2026-06-15 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7005,
+        4002,
+        5004,
+        1201,
+        'website',
+        'Fictional facility page identifies a covered synthetic-turf relief area.',
+        'https://keystonecanine.example/easton/amenities',
+        90.00,
+        '2026-06-20 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7006,
+        4002,
+        NULL,
+        1202,
+        'business_listing',
+        'Fictional listing associates Easton with two companion locations.',
+        'https://maps.example/keystone-easton',
+        85.00,
+        '2026-07-01 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7007,
+        4003,
+        5005,
+        1201,
+        'website',
+        'Fictional training page describes an indoor rubber training floor as the primary activity area.',
+        'https://keystonecanine.example/bethlehem/training',
+        90.00,
+        '2026-06-22 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7008,
+        4003,
+        5006,
+        1203,
+        'manual_observation',
+        'Manual review identifies a small fenced concrete relief pad.',
+        NULL,
+        70.00,
+        '2026-06-22 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7009,
+        4004,
+        5007,
+        1201,
+        'website',
+        'Fictional shelter page describes a large fenced grass exercise yard.',
+        'https://tristateanimalhaven.example/morristown/yard',
+        92.00,
+        '2026-06-18 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7010,
+        4004,
+        5007,
+        1204,
+        'review',
+        'Fictional review summary mentions recurring mud after heavy rain.',
+        'https://reviews.example/tristate-morristown',
+        80.00,
+        '2026-05-28 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7011,
+        4004,
+        NULL,
+        1201,
+        'website',
+        'Fictional update announces expanded boarding and exercise capacity.',
+        'https://tristateanimalhaven.example/morristown/expansion',
+        85.00,
+        '2026-07-02 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7012,
+        4005,
+        5009,
+        1203,
+        'satellite_image',
+        'Manual aerial review estimates a large fenced mixed-surface dog run.',
+        NULL,
+        78.00,
+        '2026-06-25 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7013,
+        4005,
+        NULL,
+        1202,
+        'business_listing',
+        'Fictional municipal-style listing identifies the location as a public community dog park.',
+        'https://maps.example/tristate-mahwah',
+        90.00,
+        '2026-07-03 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    ),
+    (
+        7014,
+        4006,
+        5010,
+        1202,
+        'business_listing',
+        'Fictional listing confirms an outdoor relief area, but its surface and condition cannot be verified.',
+        'https://maps.example/hudson-newburgh',
+        50.00,
+        '2026-07-04 12:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00',
+        '2026-07-14 09:00:00'
+    );
+
+COMMIT;
