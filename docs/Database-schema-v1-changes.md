@@ -1,8 +1,60 @@
-# Database Changes for Version 1.1
+# Database Schema Change History
 
 This file is a short history of the decisions made while revising the first database draft.
 
-## What Changed
+## Stage 1 Architecture Update — Version 1.2
+
+### What changed
+
+- Added `organizations` so one operating business can be connected to several physical `facilities`.
+- Added the required `facilities.organization_id` foreign key.
+- Changed the one-Address relationship so each Facility references one unique `addresses` record through `facilities.address_id`.
+- Replaced `properties` with `facility_areas`.
+- Moved surface, environment, estimated size, fencing, covering, condition, and measurement details to individual Facility Areas.
+- Removed `parking_available` and did not add another general property table.
+- Added optional `evidence.facility_area_id` so Evidence can describe the Facility generally or one particular Facility Area.
+- Revised `opportunity_scores` to store the summarized score, rating, score version, and evaluation time.
+- Added `opportunity_score_reasons` so each score preserves understandable positive or negative reasons and may link those reasons to Evidence.
+- Added `vendors`, `users`, and `vendor_users` so the turf company is separate from individual login accounts.
+- Added `contacts` for public contacts at lead Facilities and kept those records separate from application Users.
+- Moved `saved_leads` into the current MVP schema and scoped saves to the Vendor company.
+- Added the logical unique rule for `saved_leads.vendor_id` plus `saved_leads.facility_id`.
+- Removed `saved_lists` from the MVP design in favor of one simple saved-leads collection per Vendor.
+- Updated the Domain Model, Data Dictionary, Database Design Decisions, logical schema, ERD, product vision, and README to use the same names and relationships.
+
+### Why it changed
+
+The earlier design treated each location as an unrelated business, allowed only one broad physical-site record, stored scores without individual reasons, and did not yet model Vendor access. The revised model supports multi-location Organizations, multiple turf-relevant areas per Facility, explainable ratings, and company-level saved leads without adding a full CRM.
+
+These changes add a small number of tables now and reduce difficult restructuring later.
+
+### Renamed, replaced, added, or removed
+
+- Replaced: `properties` → `facility_areas`
+- Added: `organizations`
+- Added: `contacts`
+- Added: `opportunity_score_reasons`
+- Added to the current MVP: `vendors`, `users`, `vendor_users`, and `saved_leads`
+- Removed from the current MVP: `saved_lists` and the old `properties` entity
+- Revised: `addresses`, `facilities`, `evidence`, and `opportunity_scores`
+
+### Deliberately deferred
+
+- parent-company, subsidiary, franchise, ownership-history, and headquarters modeling
+- parcel, parking, and general building/property data
+- custom saved lists, folders, pipelines, assignments, reminders, stages, and CRM activity
+- employee invitations, advanced permissions, role-management screens, billing, and payment processing
+- vendor territories, GIS polygons, drive-time calculations, county or ZIP-code territory tables, and map-provider schemas
+- automated scoring, score configuration, recalculation jobs, machine learning, and AI-generated explanations
+- Express, EJS, JavaScript, APIs, authentication, MySQL DDL, migrations, and sample data
+
+No Stage 2 implementation is included in this architecture update.
+
+---
+
+## Version 1.1
+
+### What changed
 
 - Made `05-database-schema.md` the main file to trust for table names, field names, and relationships.
 - Updated the other database documents to use the same names as the schema.

@@ -4,11 +4,11 @@ Turf Facility Finder is a lead-discovery project for synthetic turf vendors.
 
 The application is intended to help vendors find animal-related facilities that may benefit from synthetic turf installation, replacement, expansion, or maintenance.
 
-Facilities can eventually be searched by information such as location, surface type, facility type, estimated play-area size, and opportunity rating.
+Facilities can eventually be searched by information such as location, facility type, opportunity rating, and surface or estimated-size summaries derived from their Facility Areas.
 
 ## Project Status
 
-The project is currently moving from a static HTML and CSS prototype into the database and server-development stage.
+The project is currently completing Stage 1 database planning before database or server implementation begins.
 
 Completed so far:
 
@@ -19,15 +19,18 @@ Completed so far:
 - Static search-results prototype
 - Static saved-leads and print prototype
 - Approved first-version facility types
-- Database domain model
-- Database data dictionary
-- Database design decisions
-- First-version database schema
-- Entity relationship diagram
+- Stage 1 logical database schema revisions prepared for review
+- Organization and multi-location facility modeling
+- Facility-area modeling for surfaces, environments, and estimated sizes
+- Explainable opportunity ratings linked to evidence
+- Separate vendor-company and individual-user modeling
+- Simplified vendor-level saved leads
+- Updated domain model, data dictionary, design decisions, schema, and entity relationship diagram
 - MySQL internal ID strategy
 
 Currently being planned:
 
+- Product-owner review and approval of the Stage 1 logical schema
 - MySQL table creation
 - Sample database records
 - Server-rendered search results
@@ -93,6 +96,10 @@ turf-facility-finder/
 │   ├── 05-database-schema.md
 │   ├── 06-database-entity-relationship-diagram.md
 │   └── Database-schema-v1-changes.md
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── verifications/
 ├── index.html
 ├── saved-leads.html
 ├── styles.css

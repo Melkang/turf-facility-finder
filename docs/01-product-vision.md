@@ -2,7 +2,7 @@
 
 ## Product Vision
 
-Version: 1.1
+Version: 1.2
 
 ---
 
@@ -44,13 +44,13 @@ Turf Facility Finder automatically identifies businesses that:
 - have grass, dirt, mulch, or worn surfaces
 - may benefit from synthetic turf
 
-The platform organizes those businesses into searchable leads with supporting evidence.
+The platform organizes physical facility locations into searchable leads with supporting evidence. It also connects multiple locations to the organization that operates them.
 
 ---
 
 ## Primary User
 
-Synthetic Turf Vendor
+Synthetic Turf Vendor Company
 
 Examples include:
 
@@ -63,7 +63,7 @@ Examples include:
 
 ## User Goals
 
-A vendor should be able to answer questions like:
+A vendor user should be able to answer questions like:
 
 "What dog daycare facilities exist within 25 miles?"
 
@@ -100,8 +100,30 @@ Examples include:
 - customer reviews
 - satellite imagery
 - social media
-- property size
+- estimated facility-area size
 - visible wear patterns
+
+Evidence records what was discovered. Opportunity-score reasons interpret the relevant evidence, and an Opportunity Score summarizes those reasons as a simple rating. The main search-results page can continue to use only High, Medium, or Low opportunity badges. An Unrated evaluation should not display one of those badges. A future facility-details page may explain the rating under wording such as “Why this lead?” or “Opportunity signals.”
+
+---
+
+## Organizations, Facilities, and Facility Areas
+
+An Organization is the business, municipal department, nonprofit, franchise operator, or other organization responsible for one or more locations.
+
+A Facility is one searchable physical location. Every Facility belongs to one Organization, including an independent business with only one location.
+
+A Facility Area is one indoor or outdoor part of a Facility, such as a play yard, exercise run, training area, sports area, or relief area. Surface type, estimated size, environment, and condition belong to the specific Facility Area rather than to the whole Facility.
+
+A Facility may contain several areas with different surfaces and environments. Search-result cards may show a summarized size and a primary opportunity surface derived from those areas.
+
+---
+
+## Vendor Access
+
+A Vendor is the turf company using Turf Facility Finder. A User is an individual person who can log in on behalf of that company.
+
+The MVP may begin with one User per Vendor, but the logical design supports more than one User without shared company passwords. Invitations, advanced permissions, role-management screens, and subscription billing are deferred.
 
 ---
 
@@ -160,7 +182,7 @@ Negative indicators include:
 
 - indoor-only businesses
 - office-only clinics
-- no outdoor property
+- no outdoor animal-use area
 - apartment locations
 - shopping mall units
 
@@ -175,19 +197,19 @@ Negative indicators include:
 - Permanently Closed
 - Unknown
 
-### Surface Type
+### Facility-Area Surface Type
 
 - Grass
 - Dirt
-- Mulch
 - Gravel
 - Concrete
+- Rubber
 - Synthetic Turf
 - Mixed
 - Other
 - Unknown
 
-`Mixed` means two or more approved surfaces are present. `Other` means the surface is known but not listed. `Unknown` means the surface has not been confirmed.
+`Mixed` means two or more approved surfaces are present within one Facility Area. `Other` means the surface is known but not listed. `Unknown` means the surface has not been confirmed.
 
 ### Evidence Type
 
@@ -208,8 +230,9 @@ Negative indicators include:
 - High
 - Medium
 - Low
+- Unrated
 
-A Facility with no Opportunity Score record has not been scored yet.
+An Unrated result records that an evaluation did not yet have enough reliable information for a High, Medium, or Low rating. It does not add a fourth opportunity badge to the search-results page.
 
 ### Collection Method
 

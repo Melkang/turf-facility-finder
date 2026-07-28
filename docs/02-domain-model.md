@@ -2,7 +2,7 @@
 
 ## Domain Model
 
-Version: 1.1
+Version: 1.2
 
 ---
 
@@ -19,198 +19,219 @@ In database terms, these types of information are called **entities**. Most enti
 ## MVP Domain
 
 ```text
-Facility Type
-└── Facility
+Organization
+└── Facilities
     ├── Address
-    ├── Property
-    ├── Photos
-    │   └── Data Source
-    ├── Evidence
-    │   └── Data Source
+    ├── Facility Type
+    ├── Facility Areas
+    ├── Contacts
+    ├── Photos ── Data Source
+    ├── Evidence ── Data Source
+    │   └── optionally describes one Facility Area
     └── Opportunity Scores
+        └── Opportunity Score Reasons ── optional supporting Evidence
+
+Vendor
+├── Vendor Users ── Users
+└── Saved Leads ── Facilities
 ```
 
-`Facility` is the main entity. The other entities describe a Facility, group it by type, show where its information came from, or store its score.
+An Organization represents the operating business. A Facility represents a searchable physical location. Facility and Facility Area records are the main levels at which turf opportunities are evaluated.
+
+---
+
+## Organization
+
+An Organization stores the business, municipal department, nonprofit, franchise operator, or other organization responsible for one or more Facilities.
+
+Example:
+
+- Organization: Paws & Play Pet Resorts
+- Facility: Paws & Play – Easton
+- Facility: Paws & Play – Bethlehem
+
+One Organization can operate many Facilities. Every Facility belongs to one Organization, including an independently owned business with only one location.
+
+Parent-company hierarchies, subsidiaries, franchise agreements, ownership history, headquarters management, and corporate account management are not part of the MVP.
 
 ---
 
 ## Facility
 
-A Facility represents one physical business location that may be a synthetic turf sales opportunity.
-
-Examples:
-
-- Happy Paws Dog Daycare
-- Bark Park Boarding
-- Canine Adventure Center
-
-If one company has several locations, each location gets its own Facility record. Each location can have a different address, outdoor area, surface, and opportunity score.
+A Facility represents one physical location that may be a synthetic turf sales opportunity.
 
 A Facility:
 
+- belongs to one Organization
 - belongs to one Facility Type
-- may have zero or one Address
-- may have zero or one Property record
+- has one Address for the MVP
+- may have many Facility Areas
+- may have many Contacts
 - may have many Photos
-- has many Evidence records
-- has many Opportunity Scores over time
+- may have many Evidence records
+- may have many Opportunity Scores
+
+Location-specific information belongs to the Facility. Organization-wide information belongs to the Organization.
 
 ---
 
 ## Facility Type
 
-A Facility Type is a category used to group similar Facilities. Storing the category once helps avoid variations such as “Dog daycare,” “Dog Day Care,” and “Daycare for Dogs.”
+A Facility Type groups similar Facilities and prevents spelling variations.
 
-Examples:
+Examples include Dog Daycare, Dog Boarding, Kennel, Animal Shelter, Pet Resort, Dog Park, Other, and Unknown.
 
-- Dog Daycare
-- Dog Boarding
-- Kennel
-- Dog Training Center
-- Canine Sports Facility
-- Animal Shelter
-- Animal Rescue
-- Adoption Center
-- Pet Resort
-- Dog Park
-- Mixed Animal Facility
-- Other
-- Unknown
-
-`Other` is used when the type is known but does not fit an approved category. `Unknown` is used when the type has not been confirmed.
-
-One Facility Type may classify many Facilities.
+One Facility Type may classify many Facilities. Each Facility uses one Facility Type.
 
 ---
 
 ## Address
 
-An Address stores where a Facility is located. It also stores the latitude and longitude needed for map and distance searches.
+An Address stores one Facility's physical location. It includes address lines, city, state code, postal code, country code, latitude, and longitude.
 
-It includes:
+Each Facility has one Address for the MVP, and an Address is not shared by multiple Facilities. City and state filtering can be implemented first. Latitude and longitude are stored now so future radius searching does not require an address redesign.
 
-- street
-- city
-- state
-- postal code
-- country
-- latitude
-- longitude
-
-A Facility may have no Address while its location is still being researched. If an Address exists, it belongs to one Facility, and that Facility cannot have a second Address.
-
-Street and postal code are optional because some locations, such as parks, may not have a normal mailing address. City, state, country, latitude, and longitude are required when an Address record is added.
+Vendor territory tables, GIS polygons, drive-time calculations, county boundaries, ZIP-code territories, and map-provider-specific fields are deferred.
 
 ---
 
-## Property
+## Facility Area
 
-A Property stores facts about the physical site that may affect whether turf would be useful.
+A Facility Area is one indoor or outdoor area within a Facility that may have a separate installation, replacement, repair, or maintenance opportunity.
 
-It includes:
+Examples include:
 
-- estimated animal activity or play-area size
-- surface type
-- whether synthetic turf is already present
-- whether the area is fenced
-- whether parking is available
-- whether outdoor space exists
+- play yard
+- exercise run
+- training area
+- sports area
+- relief area
 
-A Facility may have no Property record while the site is still being researched. If a Property record exists, it belongs to one Facility, and that Facility cannot have a second Property record.
+Each Facility Area belongs to one Facility. One Facility may have several Facility Areas with different surface types, sizes, environments, conditions, or turf needs.
 
-Put the fact in Property—for example, `surface_type = Grass`. Put where that fact came from in Evidence—for example, “The business website shows a grass play yard.”
+Surface type and estimated area belong to the Facility Area, not to the whole Facility. A search-result card may display a summarized size calculated from relevant Facility Areas and a surface badge representing the primary opportunity surface.
 
-Surface Type is required when a Property record exists. Use `Unknown` when the surface has not been confirmed. The estimated play-area size may be left empty until a reasonable estimate is available.
+Parcel size, parking, and general building-level property data are deferred until vendor testing shows that they are useful.
 
-For optional true-or-false fields, `NULL` means “not confirmed yet.” This is different from `FALSE`, which means the feature was checked and is not present.
+---
+
+## Contact
+
+A Contact stores public contact information for a Facility, such as a manager, general office, phone number, or email address.
+
+One Facility may have many Contacts. Contacts are people or public contact points at a lead Facility; they are different from Users who log in to Turf Facility Finder.
 
 ---
 
 ## Photo
 
-A Photo stores the web address of a publicly available image connected to a Facility. The database stores the image link, not necessarily the image file itself.
+A Photo stores a link to publicly available imagery connected to a Facility and identifies its Data Source.
 
-Examples include:
-
-- facility photos
-- satellite imagery
-- Street View imagery
-- business website images
-
-A Facility may have many Photos. Each Photo belongs to one Facility and points to one Data Source so the image provider can be checked later.
+One Facility may have many Photos. One Data Source may provide many Photos.
 
 ---
 
 ## Evidence
 
-Evidence stores a short explanation of what was found and where it was found. It helps explain why a Facility received a particular score.
+Evidence records what was discovered about a Facility, where it was found, when it was observed, and how confident the researcher is in the finding.
 
-Examples include:
+Each Evidence record:
 
-- reviews mentioning a muddy yard
-- a website describing an outdoor play area
-- imagery showing worn grass
-- public records describing a property expansion
+- belongs to one Facility
+- may describe one specific Facility Area
+- points to one Data Source
+- may support multiple Opportunity Score Reasons over time
 
-Each Evidence record belongs to one Facility and points to one Data Source. One Facility can have many pieces of Evidence.
-
-An Evidence record may also store a `source_url`. This is the exact page, review, image, or public record that supports the finding. It is optional because some Evidence does not have a useful web address.
+Examples include a review mentioning a muddy yard, imagery showing worn grass, or a website announcing an expansion.
 
 ---
 
 ## Data Source
 
-A Data Source records the general provider or website where information came from. The exact page used for one finding belongs in `Evidence.source_url`.
+A Data Source identifies the general provider or website where information came from and how it entered the project.
 
-Examples include:
-
-- Google Maps
-- a business website
-- OpenStreetMap
-- a government directory
-- a manual research import
-
-Many Photo and Evidence records can point to the same Data Source. For example, several Photos and pieces of Evidence may come from Google Maps.
-
-The Data Source also records the Collection Method. This explains how the information entered the database, such as through an API, Manual Research, or a File Import.
+Examples include Google Maps, a business website, OpenStreetMap, a public directory, or manual research. The exact page or item belongs in `evidence.source_url`.
 
 ---
 
 ## Opportunity Score
 
-An Opportunity Score stores the calculated sales potential of a Facility on a specific date.
+An Opportunity Score stores the summarized result of a Facility evaluation. It includes a numeric score when available, a High, Medium, Low, or Unrated rating, a score version, and a calculation date.
 
-It includes:
+A Facility may have multiple Opportunity Scores over time. The score with the newest `calculated_at` value is the current summary.
 
-- numeric opportunity score
-- rating of High, Medium, or Low
-- confidence score
-- scoring method
-- calculation date
+---
 
-A Facility can have several scores over time. Keeping the older scores makes it possible to see how the Facility changed. The newest score is the current score.
+## Opportunity Score Reason
 
-If a Facility has not been scored yet, it has no Opportunity Score record. An existing score uses a rating of High, Medium, or Low.
+An Opportunity Score Reason stores one reason that contributed positive or negative points to an Opportunity Score.
+
+Examples include:
+
+- `NATURAL_GRASS_PRESENT`
+- `LARGE_PLAY_AREA`
+- `MUD_OR_DRAINAGE_CONCERN`
+- `EXISTING_TURF_REPLACEMENT`
+- `RECENT_EXPANSION`
+- `MULTI_LOCATION_ORGANIZATION`
+- `STALE_EVIDENCE`
+- `SURFACE_UNKNOWN`
+
+One Opportunity Score has one or more Opportunity Score Reasons. A reason may point to one supporting Evidence record.
+
+The explainable model has three layers:
+
+1. Evidence records what was discovered.
+2. Opportunity Score Reasons interpret relevant Evidence.
+3. Opportunity Scores summarize the reasons into a simple rating.
+
+The search-results page can remain simple and show only High, Medium, or Low opportunity badges. An Unrated evaluation does not show one of those badges. A future Facility details page may show the reasons under “Why this lead?”, “Opportunity signals”, or “Reasons for this rating.”
+
+---
+
+## Vendor
+
+A Vendor is a turf company that uses Turf Facility Finder. Subscription status and plan belong to the Vendor company, not to an individual login.
+
+One Vendor may have many authorized Users through Vendor Users. The MVP may initially allow only one User per Vendor.
+
+---
+
+## User
+
+A User is an individual person who can log in. Login credentials and personal names belong to the User.
+
+For the MVP, one User belongs to one Vendor through Vendor Users. Shared company passwords are not part of the design.
+
+Employee invitations, advanced permissions, role-management interfaces, and subscription billing are deferred.
+
+---
+
+## Saved Lead
+
+A Saved Lead connects a Vendor to a Facility that the Vendor wants to review later. It records which User saved the lead, optional notes, and when it was saved.
+
+One Vendor may save many Facilities, and one Facility may be saved by many Vendors. The same Facility cannot be saved more than once by the same Vendor.
+
+The MVP uses one simple saved-leads collection per Vendor. Custom lists, folders, pipelines, assignments, reminders, contact history, won/lost stages, and CRM activity are deferred.
 
 ---
 
 ## Future Domain
 
-The following ideas are not part of the first database version. They can be designed later:
+The following ideas are not part of the Stage 1 MVP schema:
 
-- Vendor and user accounts
-- Saved Leads
-- Social Profiles
-- Contacts
-- Search history
-- Visits
-- Proposals
-- Sales Activity
-- CRM synchronization
-- Inspections
-- Maintenance and installation history
-- AI recommendations
-- Territories and sales representatives
-- Opportunity trends and market analysis
+- custom saved lists and folders
+- vendor territory tables
+- employee invitation and role-management screens
+- subscription billing
+- CRM pipelines and activity history
+- search history
+- social profiles
+- visits and proposals
+- automated scoring or recalculation jobs
+- AI-generated explanations
+- GIS polygons and drive-time calculations
+- installation and maintenance history
 
-Leaving these out for now keeps the first database smaller and easier to build.
+Leaving these out keeps the logical model focused on the first lead-discovery workflow.

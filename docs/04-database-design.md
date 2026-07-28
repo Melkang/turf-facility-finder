@@ -1,263 +1,219 @@
 # Database Design Decisions
 
-Version: 1.1
+Version: 1.2
 
 ## Purpose
 
-This file explains why the database is organized the way it is. Use it when you need to remember the reasoning behind a table or relationship.
+This file explains why the Stage 1 logical database is organized the way it is.
 
-Turf Facility Finder helps turf vendors find animal-related facilities that may benefit from synthetic turf. The database stores information about those Facilities and the research used to evaluate them.
-
-`05-database-schema.md` is the main file to trust for exact table names, field names, data types, and relationships.
+Turf Facility Finder helps turf vendors find animal-related Facilities that may benefit from synthetic turf. `05-database-schema.md` is the main file to trust for exact table names, field names, and relationships.
 
 **MVP** means the smallest useful first version of the project.
 
 ---
 
-## Goals for the First Database Version
+## Goals for the Stage 1 MVP Schema
 
-The database should:
+The logical database should:
 
-- store each physical Facility location once
-- keep basic Facility facts separate from calculated scores
-- use one approved list of Facility Types
-- keep older Opportunity Scores instead of overwriting them
-- record where Evidence came from
-- support searches by location
-- support both imported data and manual research
-- stay small enough to understand and maintain
+- distinguish an operating Organization from each physical Facility
+- store surface and size facts for individual Facility Areas
+- keep Evidence, Score Reasons, and Opportunity Scores explainable
+- separate Vendor companies from individual Users
+- support one simple saved-leads collection per Vendor
+- support city and state filtering first and radius search later
+- stay small enough to understand and translate into MySQL after approval
+
+These decisions add a small number of tables now. The tradeoff is worthwhile because they avoid difficult restructuring when the first multi-location organization, multi-area facility, explainable score, or multi-user vendor is added.
 
 ---
 
 ## How the Data Is Organized
 
-### One Physical Location Equals One Facility
+### Organizations and Facilities Have Different Jobs
 
-The `facilities` table is the main table.
-
-If a company has several locations, each location gets its own Facility record. This is important because each location can have a different Address, outdoor area, surface, Evidence, Photos, and Opportunity Score.
-
-A new Facility may temporarily have no Address or Property record while research is incomplete. Once either record is added, the Facility can have only one of that type.
-
----
-
-### Facts and Scores Are Kept Separate
-
-Basic facts include:
-
-- Facility name and status
-- Facility Type
-- Address and map coordinates
-- Property details
-- Photos
-- Evidence and its Data Source
-
-Calculated information includes:
-
-- opportunity score
-- High, Medium, or Low rating
-- confidence score
-- scoring method
-- calculation date
-
-Scores can change when new Evidence is found. Storing scores in `opportunity_scores` keeps those changes away from the basic Facility record and lets the project keep older scores.
-
-A Facility with no Opportunity Score record has not been scored yet. This is clearer than creating a numeric score with an Unknown rating.
-
----
-
-### Property Stores the Fact; Evidence Stores the Explanation
-
-The `properties` table stores searchable facts about the site.
+`organizations` stores the operating business or organization. `facilities` stores searchable physical locations.
 
 Example:
 
 ```text
-surface_type = Grass
+Organization: Paws & Play Pet Resorts
+Facility: Paws & Play – Easton
+Facility: Paws & Play – Bethlehem
 ```
 
-The `evidence` table stores why that fact was entered.
+Every Facility belongs to one Organization, even when the Organization has only one location. This supports multi-location lead signals without adding parent companies, subsidiaries, franchise contracts, ownership history, or headquarters management.
 
-Example:
-
-```text
-The business website shows a grass outdoor play yard.
-```
-
-Each Evidence record points to a Data Source, such as Google Maps, a business website, or a government directory. This makes it possible to check where the information came from later.
-
-The Data Source stores the general provider. The Evidence record can also store the exact page:
-
-```text
-data_sources.base_url = https://happypaws.example
-evidence.source_url = https://happypaws.example/services/dog-daycare
-```
-
-`evidence.source_url` is optional because a manual observation, offline record, deleted page, or API result may not have a useful URL.
+Lead opportunities are mainly evaluated at the Facility and Facility Area levels because installation conditions vary by location and area.
 
 ---
 
-### Photos Also Point to Their Data Source
+### One Address Is Assigned to Each Facility
 
-The `photos` table stores the exact image URL. Each Photo also stores a `data_source_id` that points to the provider recorded in `data_sources`.
+The MVP gives each Facility one Address through `facilities.address_id`. That Address is not shared with another Facility.
 
-The Data Source stores a `collection_method`, such as API, Manual Research, or File Import. This keeps provider names out of free-text Photo fields and makes the source easier to check later.
+The Address uses `address_line_1`, `address_line_2`, `city`, `state_code`, `postal_code`, and `country_code` so location names are consistent. City and state filtering can be implemented first.
 
----
+Latitude and longitude are stored now even though radius search is deferred. Coordinates are stable location facts, and storing them before radius searching avoids changing the Address structure later.
 
-### Old Records Are Kept When They Are Useful
-
-A Facility should not be deleted only because it closes. Its `status` can be changed to Active, Temporarily Closed, Permanently Closed, or Unknown. Keeping the record helps prevent the same closed business from being imported again.
-
-Older Opportunity Scores are also kept. The score with the newest `calculated_at` date is the current score.
+State and radius preferences should be tested with a real turf vendor before advanced territory modeling is finalized. Vendor territories, GIS polygons, drive-time calculations, county boundaries, ZIP-code territories, and map-provider-specific schemas are deferred.
 
 ---
 
-### Future Account Features Stay Out of the First Version
+### Facility Areas Replace the Old Property Record
 
-The first database version contains shared Facility research:
+The earlier design allowed only one broad site record per Facility. That would force a Facility with an indoor rubber training room and an outdoor grass play yard into one surface, size, and environment.
 
-- Facilities
-- Facility Types
-- Addresses
-- Properties
-- Photos
-- Evidence
-- Data Sources
-- Opportunity Scores
+`facility_areas` stores each relevant area separately. Surface type, environment, estimated size, condition, fencing, covering, measurement method, and measurement confidence therefore describe the correct physical area.
 
-Vendor accounts, Saved Leads, Social Profiles, Contacts, notes, reminders, and sales activity will be designed later. Leaving them out keeps the first database focused and easier to build.
+One Facility may have many Facility Areas. Search-result cards may still stay compact:
+
+- displayed Facility size may be the sum of relevant Facility Areas
+- displayed surface badge may be the primary opportunity surface
+
+Those are calculated display summaries, not new Facility-level surface or size fields.
+
+The old `properties` table is replaced rather than retained. Parking, parcel size, and general building-level property data are deferred until vendor testing shows that they improve lead discovery.
 
 ---
 
-## Why the Data Uses Separate Tables
+### Evidence, Score Reasons, and Scores Form Three Layers
 
-Separating related information into tables reduces repeated data and spelling differences. Database designers call this **normalization**.
+The scoring model is intentionally simple and explainable:
 
-For example, `facility_types` stores “Dog Daycare” once. Each matching Facility stores the ID for that Facility Type instead of storing another copy of the category name.
+1. `evidence` records what was discovered, where it was found, when it was observed or collected, and research confidence.
+2. `opportunity_score_reasons` interprets relevant Evidence as a named positive or negative signal.
+3. `opportunity_scores` summarizes those Reasons into a numeric score when available and a High, Medium, Low, or Unrated rating.
 
-The main tables have one clear job:
+A Score Reason may reference one Evidence record. One Evidence record may support several Score Reasons over time.
 
-- `facilities` stores the business location
-- `facility_types` stores the approved categories
-- `addresses` stores the street address and map coordinates
-- `properties` stores facts about the physical site
-- `photos` stores image links
-- `evidence` stores research findings
-- `data_sources` stores where research came from
-- `opportunity_scores` stores calculated scores over time
+The main search-results page only needs High, Medium, or Low opportunity badges. An Unrated evaluation does not show one of those badges. A future Facility details page may show Score Reasons under “Why this lead?”, “Opportunity signals”, or “Reasons for this rating.”
+
+Automated calculations, machine learning, AI-generated explanations, vendor-specific scoring, recalculation jobs, historical score-run tables, and scoring configuration interfaces are deferred.
+
+---
+
+### Evidence Can Describe a Facility Area
+
+Every Evidence record belongs to a Facility. `evidence.facility_area_id` is optional:
+
+- empty means the Evidence describes the Facility generally
+- present means the Evidence describes one particular Facility Area
+
+When present, the Facility Area must belong to the same Facility. This keeps the model understandable while allowing evidence such as “the rear play yard has worn grass” to support an area-specific fact and a Score Reason.
+
+Each Evidence and Photo identifies a Data Source. The Data Source stores the general provider and collection method. `evidence.source_url` stores the exact page or item when one exists.
+
+---
+
+### Vendors and Users Have Different Jobs
+
+`vendors` stores the turf company and its subscription state. `users` stores an individual person's login identity. `vendor_users` connects them and records a simple role.
+
+This prevents shared company passwords and allows more than one User later. The logical structure supports many Users per Vendor, but the initial MVP may limit each Vendor to one User and each User to one Vendor.
+
+Employee invitations, advanced permissions, role-management interfaces, subscription billing, and payment processing are deferred.
+
+---
+
+### Saved Leads Belong to the Vendor
+
+`saved_leads` connects a Vendor to a saved Facility and records which User saved it. The unique combination of `vendor_id` and `facility_id` prevents duplicate saves for the same company.
+
+This creates one simple saved-leads collection per Vendor. A separate `saved_lists` table is not needed for the MVP.
+
+Custom lists, folders, pipelines, contact history, assignments, reminders, won/lost stages, and CRM activity tracking are deferred.
+
+---
+
+### Contacts and Users Are Not the Same
+
+`contacts` stores public contact information for people or contact points at a lead Facility. `users` stores people authorized to log in to Turf Facility Finder.
+
+Keeping them separate prevents a Facility manager discovered during research from being treated as an application account.
 
 ---
 
 ## Relationship Overview
 
 ```text
-Facility Type
+Organization
 └── Facilities
     ├── Address
-    ├── Property
+    ├── Facility Type
+    ├── Facility Areas
+    ├── Contacts
     ├── Photos ── Data Source
     ├── Evidence ── Data Source
+    │   └── optional Facility Area
     └── Opportunity Scores
-```
+        └── Opportunity Score Reasons ── optional Evidence
 
-Most records connect to one Facility.
+Vendor
+├── Vendor Users ── Users
+└── Saved Leads ── Facilities
+```
 
 ---
 
 ## Decisions to Remember
 
-### Decision 001: One business location gets one Facility record
+### Decision 001: One Organization can operate many Facilities
 
-Different locations can have different turf needs, so they must be stored separately.
+Every Facility has one Organization, including single-location businesses.
 
-### Decision 002: Opportunity Scores are not stored in Facilities
+### Decision 002: One physical location gets one Facility record
 
-A score can change. Basic Facility information should not have to change with it.
+Different locations can have different Addresses, Facility Areas, Evidence, and scores.
 
-### Decision 003: Property and Evidence have different jobs
+### Decision 003: One Facility has one Address for the MVP
 
-Property stores the searchable fact. Evidence stores the explanation and source behind that fact.
+The Facility references its Address. City and state filtering comes first; coordinates prepare for later radius search.
 
-### Decision 004: Latitude and longitude belong in Addresses
+### Decision 004: Facility Areas own turf-related physical facts
 
-The coordinates describe where a Facility is located, so they are stored with its Address.
+Surface, environment, estimated size, and condition are not assigned to the whole Facility.
 
-An Address is optional while a Facility is being researched. When an Address exists, city, state, country, latitude, and longitude are required. Street and postal code are optional because some locations do not have a normal mailing address.
+### Decision 005: Missing area research stays unknown
 
-`addresses.facility_id` must be unique so one Facility cannot accidentally receive two Address records.
+Use an approved `unknown` value or an optional empty value as documented. Do not replace missing research with zero, an empty string, or a made-up fact.
 
-### Decision 005: Property records can be added after site research
+### Decision 006: Scores remain separate and explainable
 
-A Property record is optional while a Facility's physical site is being researched. When it exists, `outdoor_space` is required.
+Scores can change. Each score has Reasons, and Reasons may reference Evidence.
 
-Optional Boolean fields use `NULL` for “not confirmed,” `TRUE` for “present,” and `FALSE` for “not present.”
+### Decision 007: Vendor companies are separate from individual Users
 
-`properties.facility_id` must be unique so one Facility cannot accidentally receive two Property records.
+Company access and subscription state belong to Vendors. Login identity belongs to Users.
 
-### Decision 006: Vendor workflow is a future feature
+### Decision 008: Saved Leads are Vendor-scoped
 
-Saved Leads, accounts, notes, and CRM activity are not part of the first database version.
+One Vendor cannot save the same Facility twice. Custom lists are deferred.
 
-### Decision 007: MySQL creates the internal IDs
+### Decision 009: Closed Facilities remain research records
 
-Each table uses a positive whole-number primary key such as `facility_id`.
+A closed Facility should normally use `temporarily_closed` or `permanently_closed` rather than being removed. This reduces duplicate rediscovery.
 
-Primary keys use:
+### Decision 010: Stage 1 remains a logical design
 
-```text
-BIGINT UNSIGNED AUTO_INCREMENT
-```
-
-This means MySQL creates the next ID automatically when a record is added.
-
-Foreign keys use:
-
-```text
-BIGINT UNSIGNED
-```
-
-A foreign key stores the ID of a related record. It does not create its own number.
-
-For example, `facilities.facility_type_id` stores the ID of a record in `facility_types`.
-
-IDs from outside services remain text. For example, `google_place_id` is Google's ID and is not the database's primary key.
-
-UUIDs are not needed for the first version because all records will be created in one MySQL database. A separate public ID can be added later if public URLs need IDs that are difficult to guess.
-
-### Decision 008: Photos and Evidence use Data Sources
-
-Each Photo and Evidence record points to a Data Source. The Data Source stores the provider and the Collection Method used to bring the information into the database.
-
-### Decision 009: Related records prevent accidental deletion
-
-Foreign keys use `ON DELETE RESTRICT` and `ON UPDATE RESTRICT`. MySQL should stop a Facility, Facility Type, or Data Source from being deleted while another record still uses it.
-
-Closed Facilities stay in the database and use the Permanently Closed status.
-
-### Decision 010: Missing information stays missing
-
-Do not replace missing research with `0`, an empty string, or a made-up value. Use the approved `Unknown` value, a nullable field, or the absence of an optional related record according to the schema.
+MySQL data types, indexes, deletion actions, migrations, seed data, Express routes, EJS templates, JavaScript, APIs, and authentication behavior are Stage 2 or later implementation decisions.
 
 ---
 
-## Possible Future Features
+## Explicitly Deferred
 
-- vendor and user accounts
-- Saved Leads and sales notes
-- Social Profiles and Contacts
-- map and distance-search tools
-- AI-assisted scoring
-- satellite image analysis
-- automatic data imports
-- website research tools
-- dashboards
-- CRM integrations
-
-These ideas are not requirements for the first database version.
+- parent companies, subsidiaries, franchise agreements, and ownership history
+- parcel, parking, and general building/property records
+- custom saved lists, folders, pipelines, and CRM activity
+- employee invitations, advanced permissions, and role-management screens
+- subscription billing, payment processing, and pricing behavior
+- vendor territories, GIS polygons, radius-search behavior, and drive-time calculations
+- automated imports, scraping, map APIs, and satellite-image analysis
+- automated scoring, score-factor configuration, recalculation jobs, machine learning, and AI explanations
+- outreach, notifications, proposals, and installation or maintenance history
 
 ---
 
 ## Simple Rule to Follow
 
-Store each fact once, record where it came from, and calculate scores separately.
+Store each fact at the Organization, Facility, or Facility Area level where it belongs; record the supporting Evidence; explain the Score Reasons; and keep Vendor companies separate from their Users.
