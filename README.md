@@ -8,7 +8,7 @@ Facilities can eventually be searched by information such as location, facility 
 
 ## Project Status
 
-The project is currently completing Stage 1 database planning before database or server implementation begins.
+The approved Stage 1 logical schema has been translated into MySQL 8.4 table-creation scripts with primary keys, foreign keys, constraints, and indexes.
 
 Completed so far:
 
@@ -19,7 +19,7 @@ Completed so far:
 - Static search-results prototype
 - Static saved-leads and print prototype
 - Approved first-version facility types
-- Stage 1 logical database schema revisions prepared for review
+- Approved Stage 1 logical database schema
 - Organization and multi-location facility modeling
 - Facility-area modeling for surfaces, environments, and estimated sizes
 - Explainable opportunity ratings linked to evidence
@@ -27,11 +27,12 @@ Completed so far:
 - Simplified vendor-level saved leads
 - Updated domain model, data dictionary, design decisions, schema, and entity relationship diagram
 - MySQL internal ID strategy
+- Stage 2 MySQL 8.4 database-creation and table-creation scripts
+- Stage 2 primary keys, foreign keys, checks, unique rules, and search indexes
+- Local-development database reset instructions
 
 Currently being planned:
 
-- Product-owner review and approval of the Stage 1 logical schema
-- MySQL table creation
 - Sample database records
 - Server-rendered search results
 - Database filtering and sorting
@@ -70,13 +71,13 @@ Currently implemented:
 - CSS3
 - Git
 - GitHub
+- Plain MySQL 8.4 schema scripts
 
 Proposed for the next development stage:
 
 - Node.js
 - Express
 - EJS templates
-- MySQL 8.4
 - Small amounts of JavaScript for optional enhancements
 
 The server technology has not been added to the repository yet.
@@ -98,8 +99,16 @@ turf-facility-finder/
 │   └── Database-schema-v1-changes.md
 ├── database/
 │   ├── migrations/
+│   │   ├── 001_create_database.sql
+│   │   ├── 002_create_core_tables.sql
+│   │   ├── 003_create_evidence_tables.sql
+│   │   ├── 004_create_opportunity_tables.sql
+│   │   ├── 005_create_vendor_tables.sql
+│   │   └── 006_create_indexes.sql
 │   ├── seeds/
-│   └── verifications/
+│   ├── verifications/
+│   ├── reset_database.sql
+│   └── README.md
 ├── index.html
 ├── saved-leads.html
 ├── styles.css

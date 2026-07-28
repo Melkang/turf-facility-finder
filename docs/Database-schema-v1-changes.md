@@ -2,6 +2,31 @@
 
 This file is a short history of the decisions made while revising the first database draft.
 
+## Stage 2 MySQL Implementation
+
+### What changed
+
+- Replaced the obsolete all-in-one migration with six dependency-ordered MySQL 8.4 migration files.
+- Added database creation using `utf8mb4` and `utf8mb4_0900_ai_ci`.
+- Implemented all 15 approved MVP tables with InnoDB.
+- Added `BIGINT UNSIGNED AUTO_INCREMENT` primary keys and matching unsigned foreign keys.
+- Added controlled-value, coordinate, confidence, score, positive-area, and Boolean `CHECK` constraints.
+- Added the approved unique rules for Facility Types, Facility Addresses, Google Place IDs, Data Sources, User emails, Vendor membership, and Vendor-saved Facilities.
+- Added conservative `RESTRICT`, `CASCADE`, and `SET NULL` delete behaviors based on record ownership.
+- Added relationship indexes and rerunnable search-oriented index creation.
+- Added a destructive local-development reset script and beginner-friendly database instructions.
+
+### Scope confirmation
+
+- No sample or seed data was added.
+- No imports, scraping, APIs, Express, EJS, or frontend JavaScript were added.
+- No authentication, password workflow, subscription billing, or payment behavior was implemented.
+- No scoring calculations, stored procedures, triggers, views, events, or background jobs were added.
+
+The Stage 1 documents remain the source of truth for logical column names and controlled values. The Stage 2 scripts supply the MySQL data types, constraints, indexes, and delete behaviors.
+
+---
+
 ## Stage 1 Architecture Update — Version 1.2
 
 ### What changed

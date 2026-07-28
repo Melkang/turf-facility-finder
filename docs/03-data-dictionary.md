@@ -113,7 +113,7 @@ Stores an individual indoor or outdoor area within a Facility that may represent
 | area_type | controlled text | Yes | — | `play_yard`, `exercise_run`, `training_area`, `sports_area`, `relief_area`, or `unknown` |
 | environment_type | controlled text | Yes | — | `indoor`, `outdoor`, `covered_outdoor`, or `unknown` |
 | surface_type | controlled text | Yes | — | `grass`, `synthetic_turf`, `mixed`, `gravel`, `concrete`, `rubber`, `dirt`, `other`, or `unknown` |
-| estimated_area_sqft | whole number | No | — | Estimated area in square feet; never negative |
+| estimated_area_sqft | whole number | No | — | Estimated area in square feet; greater than zero when present |
 | synthetic_turf_present | boolean | No | — | True, false, or not yet confirmed |
 | fenced | boolean | No | — | True, false, or not yet confirmed |
 | covered | boolean | No | — | True, false, or not yet confirmed |

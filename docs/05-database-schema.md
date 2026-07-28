@@ -4,7 +4,7 @@
 
 Version: 1.2
 
-Status: Stage 1 logical design — ready for product-owner review
+Status: Stage 1 logical design approved and translated into Stage 2 MySQL schema scripts
 
 ---
 
@@ -45,7 +45,7 @@ The logical schema should:
 - Timestamps ending in `_at` record when an event occurred.
 - Optional booleans may distinguish true, false, and not yet confirmed.
 
-This Stage 1 document uses logical types such as identifier, short text, whole number, decimal number, boolean, URL, and date/time. MySQL-specific types and constraints will be chosen later.
+This Stage 1 document uses logical types such as identifier, short text, whole number, decimal number, boolean, URL, and date/time. The MySQL-specific types and constraints are defined separately in the Stage 2 migration files.
 
 ---
 
@@ -222,7 +222,7 @@ Stores individual indoor or outdoor areas within a Facility that may represent s
 | area_type | controlled text | Yes | See approved values |
 | environment_type | controlled text | Yes | See approved values |
 | surface_type | controlled text | Yes | See approved values |
-| estimated_area_sqft | whole number | No | Zero or positive when present |
+| estimated_area_sqft | whole number | No | Greater than zero when present |
 | synthetic_turf_present | boolean | No | True, false, or not confirmed |
 | fenced | boolean | No | True, false, or not confirmed |
 | covered | boolean | No | True, false, or not confirmed |

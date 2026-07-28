@@ -229,4 +229,4 @@ erDiagram
 - Vendor companies and individual Users are separate and connect through `vendor_users`.
 - Vendors and Facilities have a many-to-many saved relationship through `saved_leads`.
 - The combination of `saved_leads.vendor_id` and `saved_leads.facility_id` is unique even though each column can appear in many other Saved Lead records.
-- Stage 1 remains a logical design; the diagram does not represent implemented MySQL tables.
+- This remains a logical diagram. MySQL types, constraints, delete behaviors, and indexes are defined in the Stage 2 migration files.
