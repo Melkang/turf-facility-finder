@@ -90,7 +90,7 @@ Stores one searchable physical location that may be a synthetic turf sales oppor
 | address_id | identifier | Yes | FK, UQ | References `addresses.address_id`; one Address per Facility and no sharing |
 | facility_name | short text | Yes | — | Location name, such as Paws & Play – Easton |
 | primary_website | URL | No | — | Location-specific website when different or more useful than the Organization website |
-| primary_phone | short text | No | — | Public location phone number |
+| primary_phone | short text | No | — | Public location phone number and the only phone source for search-result cards |
 | google_place_id | short text | No | UQ | External Google Maps Place ID when known |
 | status | controlled text | Yes | — | `active`, `temporarily_closed`, `permanently_closed`, or `unknown` |
 | last_verified_at | date/time | No | — | Most recent Facility verification |
@@ -125,7 +125,9 @@ Stores an individual indoor or outdoor area within a Facility that may represent
 
 One Facility may have many Facility Areas. Surface, environment, condition, and estimated size describe the area, not the whole Facility.
 
-A result-card size may be calculated by summing relevant Facility Areas. A result-card surface badge may represent the primary opportunity surface. Those display summaries are not separate stored Facility facts.
+A result card displays total estimated animal-use area. It sums non-empty `estimated_area_sqft` values for `play_yard`, `exercise_run`, `training_area`, `sports_area`, and `relief_area` records across indoor, outdoor, and covered-outdoor environments. It excludes `area_type = unknown`. If no included Area has a size, the card displays Size unknown.
+
+For the result-card surface badge, `surface_type = unknown` is ignored when at least one known surface exists. One distinct known surface displays that surface. More than one distinct known surface displays Mixed. When no known surface exists, the card displays Surface unknown. These size and surface summaries are calculated display values, not separate stored Facility facts.
 
 ---
 
@@ -145,7 +147,7 @@ Stores public contact information associated with a lead Facility.
 | created_at | date/time | Yes | — | Record creation time |
 | updated_at | date/time | Yes | — | Most recent record update |
 
-At least one of `contact_name`, `email`, or `phone` should be present. Contacts at lead Facilities are not application Users.
+At least one of `contact_name`, `email`, or `phone` should be present. Contacts at lead Facilities are not application Users. Search-result cards do not use Contact records as phone-number fallbacks; they use only `facilities.primary_phone`. Detailed Contacts are deferred to a Facility details page.
 
 ---
 
@@ -222,7 +224,9 @@ Stores the summarized result of one Facility evaluation.
 | created_at | date/time | Yes | — | Record creation time |
 | updated_at | date/time | Yes | — | Most recent record update |
 
-A Facility may have multiple Opportunity Scores. The newest `calculated_at` value identifies the current summarized evaluation.
+A Facility may have multiple Opportunity Scores. The newest `calculated_at` value identifies the current summarized evaluation. When two Scores have the same `calculated_at`, the Score with the highest `opportunity_score_id` is current.
+
+Search-result cards display a badge only when the current rating is `high`, `medium`, or `low`. An `unrated` current Score or a Facility with no Score displays no opportunity badge.
 
 ---
 

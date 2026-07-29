@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, viewport-fit=cover, initial-scale=1.0" />
     <title>Turf Facility Finder</title>
     <meta name="description"
-        content="Find animal facilities that may need turf upgrades by location, surface type, and estimated play-area size." />
+        content="Find animal facilities that may need turf upgrades by location, surface type, and estimated animal-use area." />
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -80,10 +80,10 @@
                         </div>
 
                         <div class="form-field">
-                            <label for="minimum-play-area">
-                                Minimum play-area size (sq ft)
+                            <label for="minimum-animal-use-area">
+                                Minimum animal-use area (sq ft)
                             </label>
-                            <input id="minimum-play-area" name="minPlayAreaSqft" type="number" class="input" min="0"
+                            <input id="minimum-animal-use-area" name="minAreaSqft" type="number" class="input" min="0"
                                 step="1" inputmode="numeric" />
                         </div>
 
@@ -128,11 +128,11 @@
                     
                     <select id="sort-by" name="sortBy" class="results-sort-select" form="facility-search">
                         <option value="relevant" selected>Sort</option>
-                        <option value="play-area-desc">
-                            Play-area size (largest)
+                        <option value="area-desc">
+                            Animal-use area (largest)
                         </option>
-                        <option value="play-area-asc">
-                            Play-area size (smallest)
+                        <option value="area-asc">
+                            Animal-use area (smallest)
                         </option>
                         <option value="name-asc">Name (A–Z)</option>
                     </select>
@@ -197,7 +197,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item">
-                                <dt class="visually-hidden">Estimated play-area size</dt>
+                                <dt class="visually-hidden">Estimated animal-use area</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -219,7 +219,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item facility-card--info-item--desktop">
-                                <dt class="visually-hidden">Contact</dt>
+                                <dt class="visually-hidden">Facility phone</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -284,7 +284,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item">
-                                <dt class="visually-hidden">Estimated play-area size</dt>
+                                <dt class="visually-hidden">Estimated animal-use area</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -306,7 +306,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item facility-card--info-item--desktop">
-                                <dt class="visually-hidden">Contact</dt>
+                                <dt class="visually-hidden">Facility phone</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -366,7 +366,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item">
-                                <dt class="visually-hidden">Estimated play-area size</dt>
+                                <dt class="visually-hidden">Estimated animal-use area</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -388,7 +388,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item facility-card--info-item--desktop">
-                                <dt class="visually-hidden">Contact</dt>
+                                <dt class="visually-hidden">Facility phone</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -448,7 +448,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item">
-                                <dt class="visually-hidden">Estimated play-area size</dt>
+                                <dt class="visually-hidden">Estimated animal-use area</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -470,7 +470,7 @@
                                 </dd>
                             </div>
                             <div class="facility-card--info-item facility-card--info-item--desktop">
-                                <dt class="visually-hidden">Contact</dt>
+                                <dt class="visually-hidden">Facility phone</dt>
                                 <dd>
                                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"

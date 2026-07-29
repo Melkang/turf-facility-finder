@@ -190,7 +190,7 @@ Stores one searchable physical location that may be a turf sales opportunity.
 | address_id | identifier | Yes | Unique foreign key to `addresses.address_id` |
 | facility_name | short text | Yes | — |
 | primary_website | URL | No | Location-specific website |
-| primary_phone | short text | No | Public location phone |
+| primary_phone | short text | No | Public location phone and the only phone source for search-result cards |
 | google_place_id | short text | No | Unique when present |
 | status | controlled text | Yes | `active`, `temporarily_closed`, `permanently_closed`, or `unknown` |
 | last_verified_at | date/time | No | — |
@@ -203,6 +203,7 @@ Stores one searchable physical location that may be a turf sales opportunity.
 - The Organization represents the operator; the Facility represents the searchable location.
 - A Facility may have many Facility Areas, Contacts, Evidence records, Photos, Opportunity Scores, and Saved Leads.
 - Lead opportunities are mainly evaluated at the Facility and Facility Area levels.
+- A search-result card uses `primary_phone` directly. If it is empty, the card displays Phone unavailable rather than substituting a Contact record.
 
 ---
 
@@ -387,6 +388,7 @@ Stores the summarized result of an evaluation for a Facility.
 
 - One Facility may have many Opportunity Scores.
 - The newest `calculated_at` value is the current summarized evaluation.
+- When two Scores have the same `calculated_at`, the highest `opportunity_score_id` is current.
 - An `unrated` record may have no numeric score.
 - High, Medium, and Low thresholds still require product-owner approval before automated scoring is designed.
 
@@ -583,10 +585,14 @@ Stores Facilities a Vendor has saved for later review.
 
 - Initial location filters may use `addresses.state_code` and `addresses.city`.
 - Future radius search may use `addresses.latitude` and `addresses.longitude`.
-- A displayed Facility size may sum relevant `facility_areas.estimated_area_sqft` values.
-- A displayed surface badge may represent the primary opportunity surface derived from Facility Areas.
+- A card's total estimated animal-use area sums non-empty `facility_areas.estimated_area_sqft` values for `play_yard`, `exercise_run`, `training_area`, `sports_area`, and `relief_area`.
+- Indoor, outdoor, and covered-outdoor Areas are included; `area_type = unknown` is excluded.
+- When no included Area has a size, the card displays Size unknown.
+- The surface summary ignores `surface_type = unknown` when a known surface exists.
+- One distinct known surface displays that surface, several known surfaces display Mixed, and no known surface displays Surface unknown.
 - The main search-results page uses only High, Medium, or Low opportunity badges.
-- An Unrated evaluation does not show one of those opportunity badges.
+- An Unrated evaluation or a Facility without a Score does not show one of those opportunity badges.
+- Result cards use only `facilities.primary_phone`; missing values display as Phone unavailable, and detailed Contacts are deferred to a Facility details page.
 - A future details page may show Score Reasons as “Why this lead?”, “Opportunity signals”, or “Reasons for this rating.”
 - Missing area size, surface, coordinates, score, phone, or website must not be replaced with made-up values.
 

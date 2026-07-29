@@ -115,7 +115,7 @@ A Facility is one searchable physical location. Every Facility belongs to one Or
 
 A Facility Area is one indoor or outdoor part of a Facility, such as a play yard, exercise run, training area, sports area, or relief area. Surface type, estimated size, environment, and condition belong to the specific Facility Area rather than to the whole Facility.
 
-A Facility may contain several areas with different surfaces and environments. Search-result cards may show a summarized size and a primary opportunity surface derived from those areas.
+A Facility may contain several areas with different surfaces and environments. Search-result cards show the total estimated animal-use area derived from measured, known Facility Areas. They show one known surface when only one is represented, Mixed when several known surfaces are represented, and Surface unknown when none is known.
 
 ---
 

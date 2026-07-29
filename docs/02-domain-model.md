@@ -109,7 +109,9 @@ Examples include:
 
 Each Facility Area belongs to one Facility. One Facility may have several Facility Areas with different surface types, sizes, environments, conditions, or turf needs.
 
-Surface type and estimated area belong to the Facility Area, not to the whole Facility. A search-result card may display a summarized size calculated from relevant Facility Areas and a surface badge representing the primary opportunity surface.
+Surface type and estimated area belong to the Facility Area, not to the whole Facility. A search-result card calculates total estimated animal-use area by summing non-empty `estimated_area_sqft` values for known animal-use Area Types. Indoor, outdoor, and covered-outdoor Areas are included; only `area_type = unknown` is excluded.
+
+For the surface badge, `unknown` is ignored when a known surface exists. One known surface displays that surface, several known surfaces display Mixed, and no known surface displays Surface unknown.
 
 Parcel size, parking, and general building-level property data are deferred until vendor testing shows that they are useful.
 
@@ -119,7 +121,7 @@ Parcel size, parking, and general building-level property data are deferred unti
 
 A Contact stores public contact information for a Facility, such as a manager, general office, phone number, or email address.
 
-One Facility may have many Contacts. Contacts are people or public contact points at a lead Facility; they are different from Users who log in to Turf Facility Finder.
+One Facility may have many Contacts. Contacts are people or public contact points at a lead Facility; they are different from Users who log in to Turf Facility Finder. Search-result cards use only `facilities.primary_phone`; detailed Contact records are reserved for a future Facility details page.
 
 ---
 
@@ -158,7 +160,7 @@ Examples include Google Maps, a business website, OpenStreetMap, a public direct
 
 An Opportunity Score stores the summarized result of a Facility evaluation. It includes a numeric score when available, a High, Medium, Low, or Unrated rating, a score version, and a calculation date.
 
-A Facility may have multiple Opportunity Scores over time. The score with the newest `calculated_at` value is the current summary.
+A Facility may have multiple Opportunity Scores over time. The score with the newest `calculated_at` value is the current summary. If two Scores have the same `calculated_at` value, the one with the highest `opportunity_score_id` is used.
 
 ---
 

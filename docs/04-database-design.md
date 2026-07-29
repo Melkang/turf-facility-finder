@@ -68,8 +68,9 @@ The earlier design allowed only one broad site record per Facility. That would f
 
 One Facility may have many Facility Areas. Search-result cards may still stay compact:
 
-- displayed Facility size may be the sum of relevant Facility Areas
-- displayed surface badge may be the primary opportunity surface
+- displayed total estimated animal-use area sums measured, known animal-use Areas across indoor, outdoor, and covered-outdoor environments
+- `area_type = unknown` is excluded, and a missing total displays as Size unknown
+- one known surface displays its surface, several known surfaces display Mixed, and no known surface displays Surface unknown
 
 Those are calculated display summaries, not new Facility-level surface or size fields.
 
@@ -87,7 +88,7 @@ The scoring model is intentionally simple and explainable:
 
 A Score Reason may reference one Evidence record. One Evidence record may support several Score Reasons over time.
 
-The main search-results page only needs High, Medium, or Low opportunity badges. An Unrated evaluation does not show one of those badges. A future Facility details page may show Score Reasons under “Why this lead?”, “Opportunity signals”, or “Reasons for this rating.”
+The main search-results page only needs High, Medium, or Low opportunity badges. An Unrated evaluation or a Facility without a Score does not show one of those badges. When a Facility has several Scores, the newest `calculated_at` is current; the highest `opportunity_score_id` breaks an equal-time tie. A future Facility details page may show Score Reasons under “Why this lead?”, “Opportunity signals”, or “Reasons for this rating.”
 
 Automated calculations, machine learning, AI-generated explanations, vendor-specific scoring, recalculation jobs, historical score-run tables, and scoring configuration interfaces are deferred.
 
@@ -131,6 +132,8 @@ Custom lists, folders, pipelines, contact history, assignments, reminders, won/l
 `contacts` stores public contact information for people or contact points at a lead Facility. `users` stores people authorized to log in to Turf Facility Finder.
 
 Keeping them separate prevents a Facility manager discovered during research from being treated as an application account.
+
+Search-result cards use only `facilities.primary_phone`. They do not search Contact records for an alternative number. When the Facility phone is missing, the card displays Phone unavailable. Detailed Contact information belongs on a future Facility details page.
 
 ---
 

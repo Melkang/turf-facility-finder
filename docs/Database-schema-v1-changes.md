@@ -2,6 +2,26 @@
 
 This file is a short history of the decisions made while revising the first database draft.
 
+## Pre-Stage 4 Display Decisions
+
+### What changed
+
+- Defined displayed size as total estimated animal-use area across measured, known play yards, exercise runs, training areas, sports areas, and relief areas.
+- Included indoor, outdoor, and covered-outdoor Areas in that total and excluded only `area_type = unknown`.
+- Defined Size unknown for Facilities without an included Area measurement.
+- Defined the surface summary as one known surface, Mixed for several known surfaces, or Surface unknown when none is known.
+- Defined the current Opportunity Score as the newest `calculated_at`, with the highest `opportunity_score_id` as an equal-time tie-breaker.
+- Confirmed that Unrated or missing Scores do not display High, Medium, or Low badges.
+- Confirmed that result cards use only `facilities.primary_phone`; detailed Contacts remain deferred to a Facility details page.
+
+### Scope confirmation
+
+- These are display and future query rules. No database table, migration, seed record, or score was changed.
+- Node.js, Express, EJS, database connection code, and other Stage 4 implementation have not started.
+- Facility Type reference data was not changed and will be reviewed separately.
+
+---
+
 ## Stage 3 Fictional Development Data
 
 ### What changed
