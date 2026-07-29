@@ -11,7 +11,7 @@ SELECT
     IF(COUNT(*) = 3, 'PASS', 'FAIL') AS result
 FROM organizations
 UNION ALL
-SELECT 'facility_types', COUNT(*), 6, IF(COUNT(*) = 6, 'PASS', 'FAIL')
+SELECT 'facility_types', COUNT(*), 13, IF(COUNT(*) = 13, 'PASS', 'FAIL')
 FROM facility_types
 UNION ALL
 SELECT 'addresses', COUNT(*), 6, IF(COUNT(*) = 6, 'PASS', 'FAIL')

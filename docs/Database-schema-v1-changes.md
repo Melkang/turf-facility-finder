@@ -2,6 +2,24 @@
 
 This file is a short history of the decisions made while revising the first database draft.
 
+## Pre-Stage 4 Facility Type Reference Correction
+
+### What changed
+
+- Expanded the Facility Type reference seed from six records to all thirteen approved MVP values.
+- Kept the existing Facility Type IDs unchanged.
+- Added Kennel, Canine Sports Facility, Animal Rescue, Adoption Center, Pet Resort, Other, and Unknown.
+- Updated sample-data verification to expect thirteen Facility Types.
+
+### Scope confirmation
+
+- The six fictional Facilities continue to use their existing types.
+- No Facility was reclassified.
+- No table, column, key, or relationship changed.
+- The Facility Type filter remains part of Stage 4.
+
+---
+
 ## Pre-Stage 4 Display Decisions
 
 ### What changed
@@ -18,7 +36,6 @@ This file is a short history of the decisions made while revising the first data
 
 - These are display and future query rules. No database table, migration, seed record, or score was changed.
 - Node.js, Express, EJS, database connection code, and other Stage 4 implementation have not started.
-- Facility Type reference data was not changed and will be reviewed separately.
 
 ---
 
@@ -26,7 +43,7 @@ This file is a short history of the decisions made while revising the first data
 
 ### What changed
 
-- Added six Facility Types and four reusable fictional Data Sources.
+- The original Stage 3 sample dataset used six of the approved Facility Types and added four reusable fictional Data Sources. The remaining seven approved Facility Type reference records were added during the Pre-Stage 4 correction.
 - Added three fictional Organizations, six fictional Facilities, six unique Addresses, ten Facility Areas, and three general Contacts.
 - Added fourteen fictional Evidence records.
 - Added six manually assigned Opportunity Scores and twenty Evidence-linked Score Reasons.

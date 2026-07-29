@@ -40,6 +40,8 @@ After the schema files succeed, run:
 5. `seeds/005_sample_vendor_data.sql`
 6. `verifications/verify_sample_data.sql`
 
+The Facility Type seed loads all thirteen approved reference values. The six fictional Facilities use six of those values; the remaining values are available for future Facility records and filtering.
+
 The table-creation scripts use `CREATE TABLE IF NOT EXISTS`. The index script checks `information_schema` before creating each search index, so the full sequence can be rerun during development.
 
 If an older, incomplete, or previously seeded schema exists, run the reset script first. `CREATE TABLE IF NOT EXISTS` does not alter an existing table to match a newer definition.
@@ -118,6 +120,7 @@ Stage 2 includes:
 
 Stage 3 includes:
 
+- thirteen approved Facility Type reference values, six of which are used by the fictional Facilities
 - six fictional facilities in Pennsylvania, New Jersey, and New York
 - Facility Areas with varied surfaces, environments, and estimated sizes
 - fictional Evidence and manually assigned explainable ratings

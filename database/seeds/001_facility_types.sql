@@ -1,7 +1,7 @@
 -- Turf Facility Finder
 -- Stage 3 fictional reference data.
 -- Development IDs:
---   facility_types: 1101-1106
+--   facility_types: 1101-1113
 --   data_sources:   1201-1204
 
 USE turf_facility_finder;
@@ -55,6 +55,55 @@ VALUES
         1106,
         'Mixed Animal Facility',
         'Animal-care facility serving more than one use.',
+        '2026-07-01 09:00:00',
+        '2026-07-01 09:00:00'
+    ),
+    (
+        1107,
+        'Kennel',
+        'Facility that houses dogs in kennels or exercise runs.',
+        '2026-07-01 09:00:00',
+        '2026-07-01 09:00:00'
+    ),
+    (
+        1108,
+        'Canine Sports Facility',
+        'Facility used for agility, competition, or canine sports.',
+        '2026-07-01 09:00:00',
+        '2026-07-01 09:00:00'
+    ),
+    (
+        1109,
+        'Animal Rescue',
+        'Organization facility that rescues and houses animals.',
+        '2026-07-01 09:00:00',
+        '2026-07-01 09:00:00'
+    ),
+    (
+        1110,
+        'Adoption Center',
+        'Facility focused on animal adoption services.',
+        '2026-07-01 09:00:00',
+        '2026-07-01 09:00:00'
+    ),
+    (
+        1111,
+        'Pet Resort',
+        'Boarding or daycare facility offering expanded pet amenities.',
+        '2026-07-01 09:00:00',
+        '2026-07-01 09:00:00'
+    ),
+    (
+        1112,
+        'Other',
+        'Known animal-facility category outside the approved named types.',
+        '2026-07-01 09:00:00',
+        '2026-07-01 09:00:00'
+    ),
+    (
+        1113,
+        'Unknown',
+        'Facility whose category has not yet been confirmed.',
         '2026-07-01 09:00:00',
         '2026-07-01 09:00:00'
     );
