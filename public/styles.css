@@ -1085,6 +1085,12 @@
 		color: var(--badge-surface-mixed-text);
 	}
 
+	.badge-surface-unknown {
+		background-color: var(--background-surface);
+		color: var(--text-muted);
+		border: 1px solid var(--border-color);
+	}
+
 	/* ----- button ----- */
 
 	.btn {

@@ -13,7 +13,9 @@ const expectedCards = [
     locationLabel: 'Newburgh, NY',
     areaLabel: '2,200 sq ft',
     surfaceLabel: 'Surface unknown',
+    surfaceBadgeClass: 'badge-surface-unknown',
     ratingLabel: null,
+    ratingBadgeClass: null,
     phoneLabel: '845-555-0101'
   },
   {
@@ -24,7 +26,9 @@ const expectedCards = [
     locationLabel: 'Allentown, PA',
     areaLabel: '15,500 sq ft',
     surfaceLabel: 'Mixed',
+    surfaceBadgeClass: 'badge-surface-mixed',
     ratingLabel: 'High',
+    ratingBadgeClass: 'badge-opportunity-high',
     phoneLabel: '610-555-0101'
   },
   {
@@ -35,7 +39,9 @@ const expectedCards = [
     locationLabel: 'Easton, PA',
     areaLabel: '10,300 sq ft',
     surfaceLabel: 'Mixed',
+    surfaceBadgeClass: 'badge-surface-mixed',
     ratingLabel: 'Medium',
+    ratingBadgeClass: 'badge-opportunity-medium',
     phoneLabel: '610-555-0102'
   },
   {
@@ -46,7 +52,9 @@ const expectedCards = [
     locationLabel: 'Bethlehem, PA',
     areaLabel: '6,900 sq ft',
     surfaceLabel: 'Mixed',
+    surfaceBadgeClass: 'badge-surface-mixed',
     ratingLabel: 'Low',
+    ratingBadgeClass: 'badge-opportunity-low',
     phoneLabel: 'Phone unavailable'
   },
   {
@@ -57,7 +65,9 @@ const expectedCards = [
     locationLabel: 'Morristown, NJ',
     areaLabel: '22,500 sq ft',
     surfaceLabel: 'Mixed',
+    surfaceBadgeClass: 'badge-surface-mixed',
     ratingLabel: 'High',
+    ratingBadgeClass: 'badge-opportunity-high',
     phoneLabel: '973-555-0101'
   },
   {
@@ -68,7 +78,9 @@ const expectedCards = [
     locationLabel: 'Mahwah, NJ',
     areaLabel: '15,000 sq ft',
     surfaceLabel: 'Mixed',
+    surfaceBadgeClass: 'badge-surface-mixed',
     ratingLabel: 'Medium',
+    ratingBadgeClass: 'badge-opportunity-medium',
     phoneLabel: 'Phone unavailable'
   }
 ];

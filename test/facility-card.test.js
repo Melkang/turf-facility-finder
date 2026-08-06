@@ -5,6 +5,8 @@ const {
   formatAreaSize,
   formatSurface,
   formatRating,
+  formatSurfaceBadgeClass,
+  formatRatingBadgeClass,
   formatPhone,
   toFacilityCard
 } = require('../src/facility-card');
@@ -33,6 +35,24 @@ test('formats the synthetic turf database value for display', () => {
   assert.equal(formatSurface(1, 'synthetic_turf'), 'Synthetic Turf');
 });
 
+test('selects the mixed surface badge class for several known surfaces', () => {
+  assert.equal(formatSurfaceBadgeClass(2, 'grass'), 'badge-surface-mixed');
+});
+
+test('selects the turf badge class for one synthetic turf surface', () => {
+  assert.equal(
+    formatSurfaceBadgeClass(1, 'synthetic_turf'),
+    'badge-surface-turf'
+  );
+});
+
+test('selects the outlined unknown class when no surface is known', () => {
+  assert.equal(
+    formatSurfaceBadgeClass(0, null),
+    'badge-surface-unknown'
+  );
+});
+
 test('formats a high opportunity rating', () => {
   assert.equal(formatRating('high'), 'High');
 });
@@ -51,6 +71,14 @@ test('does not create a badge label for an unrated score', () => {
 
 test('does not create a badge label when the score is missing', () => {
   assert.equal(formatRating(null), null);
+});
+
+test('selects the opportunity badge class for a rated score', () => {
+  assert.equal(formatRatingBadgeClass('high'), 'badge-opportunity-high');
+});
+
+test('does not select an opportunity badge class for an unrated score', () => {
+  assert.equal(formatRatingBadgeClass('unrated'), null);
 });
 
 test('keeps an available facility phone unchanged', () => {
@@ -84,7 +112,9 @@ test('converts a database row into a card-ready object', () => {
     locationLabel: 'Allentown, PA',
     areaLabel: '15,500 sq ft',
     surfaceLabel: 'Mixed',
+    surfaceBadgeClass: 'badge-surface-mixed',
     ratingLabel: 'High',
+    ratingBadgeClass: 'badge-opportunity-high',
     phoneLabel: '610-555-0101'
   });
 });

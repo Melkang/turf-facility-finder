@@ -17,6 +17,18 @@ const ratingLabels = {
   low: 'Low'
 };
 
+const surfaceBadgeClasses = {
+  grass: 'badge-surface-grass',
+  synthetic_turf: 'badge-surface-turf',
+  mixed: 'badge-surface-mixed'
+};
+
+const ratingBadgeClasses = {
+  high: 'badge-opportunity-high',
+  medium: 'badge-opportunity-medium',
+  low: 'badge-opportunity-low'
+};
+
 function formatAreaSize(areaSqft) {
   if (areaSqft === null || areaSqft === undefined || areaSqft === '') {
     return 'Size unknown';
@@ -49,6 +61,24 @@ function formatRating(rating) {
   return ratingLabels[rating] || null;
 }
 
+function formatSurfaceBadgeClass(knownSurfaceCount, singleSurface) {
+  const numericSurfaceCount = Number(knownSurfaceCount);
+
+  if (!Number.isFinite(numericSurfaceCount) || numericSurfaceCount <= 0) {
+    return 'badge-surface-unknown';
+  }
+
+  if (numericSurfaceCount > 1) {
+    return 'badge-surface-mixed';
+  }
+
+  return surfaceBadgeClasses[singleSurface] || 'badge-surface-unknown';
+}
+
+function formatRatingBadgeClass(rating) {
+  return ratingBadgeClasses[rating] || null;
+}
+
 function formatPhone(phone) {
   if (typeof phone !== 'string' || phone.trim() === '') {
     return 'Phone unavailable';
@@ -69,7 +99,12 @@ function toFacilityCard(row) {
       row.known_surface_count,
       row.single_surface
     ),
+    surfaceBadgeClass: formatSurfaceBadgeClass(
+      row.known_surface_count,
+      row.single_surface
+    ),
     ratingLabel: formatRating(row.current_rating),
+    ratingBadgeClass: formatRatingBadgeClass(row.current_rating),
     phoneLabel: formatPhone(row.primary_phone)
   };
 }
@@ -78,6 +113,8 @@ module.exports = {
   formatAreaSize,
   formatSurface,
   formatRating,
+  formatSurfaceBadgeClass,
+  formatRatingBadgeClass,
   formatPhone,
   toFacilityCard
 };
