@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= detail ? detail.name : 'Facility unavailable' %> | Turf Facility Finder</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+        <div class="container">
+            <div class="site-branding">
+                <a href="/" class="site-logo">
+                    <img src="/assets/images/turf-facility-finder-logo.svg" alt="Turf Facility Finder"
+                        width="220" height="55">
+                </a>
+            </div>
+        </div>
+    </header>
+    <main id="main-content" class="facility-detail section container">
+        <a class="facility-detail-back" href="<%= backHref %>">← Back to results</a>
+        <% if (!detail) { %>
+            <h1><%= message %></h1>
+        <% } else { %>
+            <header class="facility-detail-heading">
+                <p><%= detail.type %></p>
+                <h1><%= detail.name %></h1>
+                <% if (detail.organization !== detail.name) { %><p><%= detail.organization %></p><% } %>
+                <address>
+                    <% detail.addressLines.forEach((line) => { %><div><%= line %></div><% }); %>
+                </address>
+                <% if (detail.phone || detail.website) { %>
+                    <p class="facility-detail-outreach">
+                        <% if (detail.phone) { %><span><%= detail.phone %></span><% } %>
+                        <% if (detail.website) { %><a href="<%= detail.website %>">Facility website</a><% } %>
+                    </p>
+                <% } %>
+            </header>
+
+            <section aria-labelledby="areas-title">
+                <h2 id="areas-title">Facility areas</h2>
+                <% if (detail.areas.length) { %>
+                    <ul class="facility-detail-list" role="list">
+                        <% detail.areas.forEach((area) => { %>
+                            <li class="facility-area">
+                                <span><strong><%= area.name %></strong><br><%= area.environment %> · <%= area.surface %></span>
+                                <span><%= area.size === 'Size unknown' ? area.size : 'Est. ' + area.size %></span>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>No areas recorded for this facility.</p>
+                <% } %>
+            </section>
+
+            <% if (detail.ratingLabel) { %>
+                <section aria-labelledby="reasons-title">
+                    <h2 id="reasons-title">Why this lead?</h2>
+                    <p><span class="badge <%= detail.ratingClass %>"><%= detail.ratingLabel %> opportunity</span></p>
+                    <% if (detail.reasons.length) { %>
+                        <ul class="facility-detail-list" role="list">
+                            <% detail.reasons.forEach((reason) => { %>
+                                <li>
+                                    <% if (reason.source) { %>
+                                        <a href="<%= reason.source %>"><%= reason.label %></a>
+                                    <% } else { %><%= reason.label %><% } %>
+                                </li>
+                            <% }); %>
+                        </ul>
+                    <% } %>
+                </section>
+            <% } %>
+
+            <% if (detail.contacts.length) { %>
+                <section aria-labelledby="contacts-title">
+                    <h2 id="contacts-title">Contacts</h2>
+                    <ul class="facility-detail-list" role="list">
+                        <% detail.contacts.forEach((contact) => { %>
+                            <li>
+                                <% if (contact.contact_name || contact.job_title) { %>
+                                    <strong><%= contact.contact_name || contact.job_title %></strong>
+                                    <% if (contact.contact_name && contact.job_title) { %> · <%= contact.job_title %><% } %>
+                                <% } %>
+                                <% if (contact.email) { %><div><%= contact.email %></div><% } %>
+                                <% if (contact.phone) { %><div><%= contact.phone %></div><% } %>
+                            </li>
+                        <% }); %>
+                    </ul>
+                </section>
+            <% } %>
+        <% } %>
+    </main>
+</body>
+</html>

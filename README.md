@@ -48,6 +48,14 @@ Not yet implemented:
 
 ## Development Approach
 
+### Client demo
+
+Use the fictional sample database. From search results, open a facility name to see the location, areas, current rating reasons, and recorded contacts. **Back to results** restores the filters and sort order.
+
+For a short walkthrough, search Easton for synthetic turf with a 1,500 sq ft minimum. The card shows 1,800 sq ft matching. The detail page shows the separate 8,500 sq ft mixed area alongside it. Return to the search and raise the minimum to 5,000 sq ft to see the empty-results state.
+
+Run `npm test` for the automated tests and `npm run verify:db` against the fictional development database for the read-only MySQL checks.
+
 The project follows a progressive enhancement approach.
 
 The main search experience should work with standard HTML forms and server-rendered pages. JavaScript may be added later when it provides a useful enhancement, but the main application should not depend on JavaScript for basic searching and browsing.

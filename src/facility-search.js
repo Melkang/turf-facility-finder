@@ -59,7 +59,18 @@ function hasAreaFilters(filters) {
     filters.areaType || filters.minAreaSqft !== null);
 }
 
+function facilitySearchQuery(filters) {
+  const query = new URLSearchParams();
+  for (const key of ['location', 'facilityType', 'surfaceType', 'environmentType', 'areaType', 'minAreaSqft', 'sortBy']) {
+    if (filters[key] && !(key === 'sortBy' && filters[key] === 'relevant')) {
+      query.set(key, filters[key]);
+    }
+  }
+  return query.size ? `?${query}` : '';
+}
+
 module.exports = {
+  facilitySearchQuery,
   hasAreaFilters,
   parseFacilitySearch,
   searchOptions: { surfaceOptions, environmentOptions, areaTypeOptions, sortOptions }

@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 
 const pool = require('../src/db');
-const { getFacilityRows } = require('../src/facility-repository');
+const { getFacilityRows, getFacilityDetail } = require('../src/facility-repository');
 const { toFacilityCard } = require('../src/facility-card');
 const { parseFacilitySearch } = require('../src/facility-search');
 
@@ -122,6 +122,17 @@ async function verifyFacilityList() {
     ]);
     assert.deepEqual(await search({ surfaceType: 'synthetic-turf', minAreaSqft: '5000' }), []);
     console.log('PASS: Area filters use matching sizes and return each facility once.');
+
+    const easton = await getFacilityDetail('4002');
+    assert.equal(easton.facility.city, 'Easton');
+    assert.deepEqual(easton.areas.map((area) => [area.surface_type, Number(area.estimated_area_sqft)]), [
+      ['mixed', 8500], ['synthetic_turf', 1800]
+    ]);
+    assert.ok(easton.scoreRows.some((row) => row.rating === 'medium' && row.reason_label));
+    const newburgh = await getFacilityDetail('4006');
+    assert.equal(newburgh.scoreRows[0]?.rating, 'unrated');
+    assert.equal(await getFacilityDetail('18446744073709551615'), null);
+    console.log('PASS: Facility details show individual areas and current rating reasons.');
   } catch (error) {
     console.error(`FAIL: ${error.message}`);
     process.exitCode = 1;

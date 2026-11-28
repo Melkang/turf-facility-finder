@@ -513,6 +513,50 @@
 		gap: var(--space-2);
 	}
 
+	.facility-card--title a {
+		color: inherit;
+	}
+
+	.facility-detail {
+		max-inline-size: 52rem;
+		overflow-wrap: anywhere;
+	}
+
+	.facility-detail > * + *,
+	.facility-detail section > * + *,
+	.facility-detail-heading > * + * {
+		margin-block-start: var(--space-3);
+	}
+
+	.facility-detail > section {
+		margin-block-start: var(--space-5);
+	}
+
+	.facility-detail-heading address {
+		font-style: normal;
+	}
+
+	.facility-detail-outreach,
+	.facility-area {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-4);
+	}
+
+	.facility-detail-list {
+		list-style: none;
+		padding: 0;
+	}
+
+	.facility-detail-list > li {
+		padding-block: var(--space-3);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+
+	.facility-area {
+		justify-content: space-between;
+	}
+
 	.results-sort-select {
 		width: auto;
 		min-inline-size: 5.5rem;

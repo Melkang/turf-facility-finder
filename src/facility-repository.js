@@ -152,8 +152,50 @@ async function getFacilityTypes() {
   return rows;
 }
 
+async function getFacilityDetail(facilityId) {
+  const pool = require('./db');
+  const [facilities] = await pool.execute(`
+    SELECT f.facility_name, f.primary_phone, f.primary_website, o.organization_name,
+      ft.type_name AS facility_type, a.address_line_1, a.address_line_2,
+      a.city, a.state_code, a.postal_code
+    FROM facilities AS f
+    JOIN organizations AS o ON o.organization_id = f.organization_id
+    JOIN facility_types AS ft ON ft.facility_type_id = f.facility_type_id
+    JOIN addresses AS a ON a.address_id = f.address_id
+    WHERE f.facility_id = CAST(? AS UNSIGNED) AND f.status <> 'permanently_closed'
+  `, [facilityId]);
+  if (!facilities.length) return null;
+
+  const results = await Promise.all([
+    pool.execute(`
+      SELECT area_name, area_type, environment_type, surface_type, estimated_area_sqft
+      FROM facility_areas WHERE facility_id = CAST(? AS UNSIGNED)
+      ORDER BY facility_area_id
+    `, [facilityId]),
+    pool.execute(`
+      SELECT contact_name, job_title, email, phone
+      FROM contacts WHERE facility_id = CAST(? AS UNSIGNED)
+      ORDER BY is_primary DESC, contact_id
+    `, [facilityId]),
+    pool.execute(`
+      SELECT s.rating, r.reason_label, e.source_url
+      FROM (
+        SELECT opportunity_score_id, rating, facility_id
+        FROM opportunity_scores WHERE facility_id = CAST(? AS UNSIGNED)
+        ORDER BY calculated_at DESC, opportunity_score_id DESC LIMIT 1
+      ) AS s
+      LEFT JOIN opportunity_score_reasons AS r ON r.opportunity_score_id = s.opportunity_score_id
+      LEFT JOIN evidence AS e ON e.evidence_id = r.evidence_id AND e.facility_id = s.facility_id
+      ORDER BY r.points DESC, r.opportunity_score_reason_id
+    `, [facilityId])
+  ]);
+  const [[areas], [contacts], [scoreRows]] = results;
+  return { facility: facilities[0], areas, contacts, scoreRows };
+}
+
 module.exports = {
   buildFacilityListQuery,
   getFacilityRows,
-  getFacilityTypes
+  getFacilityTypes,
+  getFacilityDetail
 };

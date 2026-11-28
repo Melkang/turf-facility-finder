@@ -3,7 +3,9 @@
         <div class="facility-card--leading-visual" aria-hidden="true"></div>
 
         <header class="facility-card--header">
-            <h3 class="facility-card--title"><%= facility.facilityName %></h3>
+            <h3 class="facility-card--title">
+                <a href="/facilities/<%= facility.facilityId %><%= searchQuery %>"><%= facility.facilityName %></a>
+            </h3>
         </header>
 
         <button type="button"
