@@ -1,7 +1,7 @@
-const pool = require('./db');
+const { hasAreaFilters, parseFacilitySearch } = require('./facility-search');
 
-const facilityListQuery = `
-  WITH area_summary AS (
+const areaSummary = `
+  area_summary AS (
     SELECT
       facility_id,
       SUM(
@@ -27,7 +27,9 @@ const facilityListQuery = `
       ) AS single_surface
     FROM facility_areas
     GROUP BY facility_id
-  ),
+  )`;
+
+const rankedScores = `
   ranked_scores AS (
     SELECT
       opportunity_score_id,
@@ -38,7 +40,9 @@ const facilityListQuery = `
         ORDER BY calculated_at DESC, opportunity_score_id DESC
       ) AS score_rank
     FROM opportunity_scores
-  )
+  )`;
+
+const facilityList = (sizeColumn) => `
   SELECT
     f.facility_id,
     f.facility_name,
@@ -46,7 +50,7 @@ const facilityListQuery = `
     ft.type_name AS facility_type,
     a.city,
     a.state_code,
-    area_summary.displayed_area_sqft,
+    ${sizeColumn} AS displayed_area_sqft,
     area_summary.known_surface_count,
     area_summary.single_surface,
     ranked_scores.rating AS current_rating,
@@ -63,14 +67,93 @@ const facilityListQuery = `
   LEFT JOIN ranked_scores
     ON ranked_scores.facility_id = f.facility_id
     AND ranked_scores.score_rank = 1
-  ORDER BY f.facility_name ASC, f.facility_id ASC
 `;
 
-async function getFacilityRows() {
-  const [rows] = await pool.execute(facilityListQuery);
+function buildFacilityListQuery(filters = parseFacilitySearch()) {
+  const params = [];
+  const conditions = ["f.status <> 'permanently_closed'"];
+  const ctes = [areaSummary, rankedScores];
+  const areaConditions = [];
+
+  for (const [column, value] of [
+    ['surface_type', filters.databaseSurfaceType],
+    ['environment_type', filters.environmentType],
+    ['area_type', filters.areaType]
+  ]) {
+    if (value) {
+      areaConditions.push(`${column} = ?`);
+      params.push(value);
+    }
+  }
+
+  let sizeColumn = 'area_summary.displayed_area_sqft';
+  let matchingJoin = '';
+
+  if (hasAreaFilters(filters)) {
+    const sizeCondition = filters.minAreaSqft === null ? '' : 'HAVING SUM(estimated_area_sqft) >= ?';
+    if (sizeCondition) params.push(filters.minAreaSqft);
+    ctes.push(`
+      matching_areas AS (
+        SELECT facility_id, SUM(estimated_area_sqft) AS matching_area_sqft
+        FROM facility_areas
+        WHERE area_type <> 'unknown'
+          ${areaConditions.map((condition) => `AND ${condition}`).join('\n          ')}
+        GROUP BY facility_id
+        ${sizeCondition}
+      )`);
+    sizeColumn = 'matching_areas.matching_area_sqft';
+    matchingJoin = 'INNER JOIN matching_areas ON matching_areas.facility_id = f.facility_id';
+  }
+
+  if (filters.location) {
+    const location = filters.location.replace(/\s*,\s*/g, ', ');
+    if (/^[a-z]{2}$/i.test(location)) {
+      conditions.push('a.state_code = ?');
+      params.push(location.toUpperCase());
+    } else if (/^\d/.test(location)) {
+      conditions.push('a.postal_code = ?');
+      params.push(location);
+    } else {
+      conditions.push("INSTR(CONCAT_WS(', ', a.city, a.state_code), ?) > 0");
+      params.push(location);
+    }
+  }
+  if (filters.facilityType) {
+    conditions.push('f.facility_type_id = CAST(? AS UNSIGNED)');
+    params.push(filters.facilityType);
+  }
+
+  const nameOrder = 'f.facility_name ASC, f.facility_id ASC';
+  const areaOrder = {
+    'area-asc': `${sizeColumn} IS NULL, ${sizeColumn} ASC, ${nameOrder}`,
+    'area-desc': `${sizeColumn} IS NULL, ${sizeColumn} DESC, ${nameOrder}`
+  };
+  const order = Object.hasOwn(areaOrder, filters.sortBy) ? areaOrder[filters.sortBy] : nameOrder;
+  const sql = `WITH ${ctes.join(',\n')}
+    ${facilityList(sizeColumn)}
+    ${matchingJoin}
+    WHERE ${conditions.join(' AND ')}
+    ORDER BY ${order}`;
+  return { sql, params };
+}
+
+async function getFacilityRows(filters) {
+  const pool = require('./db');
+  const { sql, params } = buildFacilityListQuery(filters);
+  const [rows] = await pool.execute(sql, params);
+  return rows;
+}
+
+async function getFacilityTypes() {
+  const pool = require('./db');
+  const [rows] = await pool.execute(
+    'SELECT facility_type_id, type_name FROM facility_types ORDER BY type_name'
+  );
   return rows;
 }
 
 module.exports = {
-  getFacilityRows
+  buildFacilityListQuery,
+  getFacilityRows,
+  getFacilityTypes
 };

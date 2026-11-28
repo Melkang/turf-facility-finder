@@ -47,7 +47,7 @@
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="18" height="18" rx="2" />
                     </svg>
-                    <%= facility.areaLabel %>
+                    <%= facility.areaLabel %><% if (areaFiltered && facility.areaLabel !== 'Size unknown') { %> matching<% } %>
                 </dd>
             </div>
             <div class="facility-card--info-item facility-card--info-item--desktop">

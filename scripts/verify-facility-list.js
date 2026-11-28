@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const pool = require('../src/db');
 const { getFacilityRows } = require('../src/facility-repository');
 const { toFacilityCard } = require('../src/facility-card');
+const { parseFacilitySearch } = require('../src/facility-search');
 
 const expectedCards = [
   {
@@ -107,6 +108,20 @@ async function verifyFacilityList() {
       'The facility-card results do not match the approved Stage 3 fixture.'
     );
     console.log('PASS: All facility-card values match the approved fixture.');
+
+    const search = (query) => getFacilityRows(parseFacilitySearch(query));
+    const playYards = await search({ areaType: 'play_yard' });
+    assert.equal(playYards.filter((row) => Number(row.facility_id) === 4001).length, 1);
+
+    const indoorGrass = await search({ surfaceType: 'grass', environmentType: 'indoor' });
+    assert.deepEqual(indoorGrass, []);
+
+    const turf = await search({ surfaceType: 'synthetic-turf' });
+    assert.deepEqual(turf.map((row) => [Number(row.facility_id), Number(row.displayed_area_sqft)]), [
+      [4002, 1800]
+    ]);
+    assert.deepEqual(await search({ surfaceType: 'synthetic-turf', minAreaSqft: '5000' }), []);
+    console.log('PASS: Area filters use matching sizes and return each facility once.');
   } catch (error) {
     console.error(`FAIL: ${error.message}`);
     process.exitCode = 1;

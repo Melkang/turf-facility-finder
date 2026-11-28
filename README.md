@@ -4,7 +4,7 @@ Turf Facility Finder is a lead-discovery project for synthetic turf vendors.
 
 The application is intended to help vendors find animal-related facilities that may benefit from synthetic turf installation, replacement, expansion, or maintenance.
 
-Facilities can eventually be searched by information such as location, facility type, opportunity rating, and surface or estimated-size summaries derived from their Facility Areas.
+Search by city, state code, ZIP, facility type, current surface, environment, area type, and minimum square footage. Surface, environment, and area type apply together to each area. The minimum uses the sum of recorded sizes across matching areas, and each facility appears once. The cards show matching square footage during area-filtered searches. Permanently closed facilities are hidden, and facilities with unknown operating status remain visible.
 
 ## Project Status
 
@@ -35,17 +35,12 @@ Completed so far:
 - Fictional Vendor, User, and Saved Lead records
 - Read-only sample-data validation queries
 
-Currently being planned:
-
 - Server-rendered search results
 - Database filtering and sorting
 - Reusable HTML templates
 
 Not yet implemented:
 
-- Live database connection
-- Working search filters
-- Working result sorting
 - Dynamic saved leads
 - User accounts
 - Live opportunity scoring
@@ -74,16 +69,10 @@ Currently implemented:
 - CSS3
 - Git
 - GitHub
-- Plain MySQL 8.4 schema scripts
-
-Proposed for the next development stage:
-
+- MySQL 8.4
 - Node.js
 - Express
 - EJS templates
-- Small amounts of JavaScript for optional enhancements
-
-The server technology has not been added to the repository yet.
 
 ## Project Structure
 
