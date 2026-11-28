@@ -56,6 +56,8 @@ For a short walkthrough, search Easton for synthetic turf with a 1,500 sq ft min
 
 Run `npm test` for the automated tests and `npm run verify:db` against the fictional development database for the read-only MySQL checks.
 
+For a hosted demo, set `DEMO_PASSWORD` to a unique, generated password of at least 16 characters in the host's private variables. Railway activates the demo gate automatically. For a local demo test, set `DEMO_MODE=1` as well. Sign in with the username `demo` and the configured password, and share the hosted site only over HTTPS.
+
 The project follows a progressive enhancement approach.
 
 The main search experience should work with standard HTML forms and server-rendered pages. JavaScript may be added later when it provides a useful enhancement, but the main application should not depend on JavaScript for basic searching and browsing.

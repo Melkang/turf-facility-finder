@@ -29,7 +29,7 @@ test('detail shows separately measured areas and rejects unsafe evidence links',
   });
   const backHref = '/?surfaceType=grass&sortBy=area-asc#results';
   const html = await ejs.renderFile(path.join(__dirname, '../views/facility-detail.ejs'), {
-    detail, backHref, message: null
+    detail, backHref, message: null, demoMode: false
   });
   assert.match(html, /Dog Boarding[\s\S]*Overnight dog care\./);
   assert.match(html, /Outdoor Yard[\s\S]*Play yard · Outdoor · Grass[\s\S]*Est\. 3,000 sq ft/);

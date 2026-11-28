@@ -1,6 +1,7 @@
 const path = require('node:path');
 const express = require('express');
 
+const { createDemoAccess } = require('./demo-access');
 const { getFacilityRows, getFacilityDetail } = require('./facility-repository');
 const { toFacilityCard } = require('./facility-card');
 const { toFacilityDetail } = require('./facility-detail');
@@ -10,6 +11,10 @@ const app = express();
 
 app.set('views', path.join(__dirname, '..', 'views'));
 app.set('view engine', 'ejs');
+
+const demoAccess = createDemoAccess();
+app.locals.demoMode = Boolean(demoAccess);
+if (demoAccess) app.use(demoAccess);
 
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
@@ -54,7 +59,11 @@ app.get('/facilities/:facilityId', async (request, response) => {
   try {
     const data = await getFacilityDetail(facilityId);
     if (!data) return unavailable();
-    return response.render('facility-detail', { backHref, detail: toFacilityDetail(data), message: null });
+    return response.render('facility-detail', {
+      backHref,
+      detail: toFacilityDetail(data, { demoMode: app.locals.demoMode }),
+      message: null
+    });
   } catch (error) {
     console.error('Unable to load facility details:', error.code || 'UNKNOWN_DATABASE_ERROR');
     return response.status(500).render('facility-detail', {

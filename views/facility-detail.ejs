@@ -42,6 +42,8 @@
                     <% if (detail.phone) { %><p><%= detail.phone %></p><% } %>
                     <% if (detail.website) { %>
                         <a class="btn btn--secondary" href="<%= detail.website %>">Facility website</a>
+                    <% } else if (detail.websiteIsSample) { %>
+                        <p class="facility-detail-muted">Sample website unavailable</p>
                     <% } %>
                 </div>
             </header>

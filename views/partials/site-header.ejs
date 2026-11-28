@@ -6,6 +6,9 @@
                     width="220" height="55">
             </a>
         </div>
+        <% if (demoMode) { %>
+            <p class="site-demo-label">Demo · Sample data</p>
+        <% } %>
         <% if (includeSavedLeadsNav) { %>
             <nav class="site-nav" aria-label="Primary" hidden>
                 <a href="/saved-leads.html" class="saved-leads-link">

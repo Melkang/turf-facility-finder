@@ -42,7 +42,7 @@ test('search form and return links omit retired type filters', async () => {
     facilityType: '1101', areaType: 'play_yard', environmentType: 'outdoor'
   });
   const html = await ejs.renderFile(path.join(__dirname, '../views/index.ejs'), {
-    filters, searchOptions, facilities: [], loadError: null
+    filters, searchOptions, facilities: [], loadError: null, demoMode: false
   });
   assert.equal(facilitySearchQuery(filters), '?environmentType=outdoor');
   assert.match(html, /name="environmentType"/);

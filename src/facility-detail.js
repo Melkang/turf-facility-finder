@@ -20,9 +20,18 @@ function webLink(value) {
   }
 }
 
-function toFacilityDetail({ facility, areas, contacts, scoreRows }) {
+function isSampleLink(link) {
+  if (!link) return false;
+  const host = new URL(link).hostname.replace(/\.$/, '');
+  return host === 'example' || host.endsWith('.example') ||
+    /(?:^|\.)example\.(?:com|net|org)$/.test(host);
+}
+
+function toFacilityDetail({ facility, areas, contacts, scoreRows }, { demoMode = false } = {}) {
   const rating = scoreRows[0]?.rating;
   const ratingLabel = formatRating(rating);
+  const website = webLink(facility.primary_website);
+  const websiteIsSample = demoMode && isSampleLink(website);
   return {
     name: facility.facility_name,
     organization: facility.organization_name,
@@ -33,7 +42,8 @@ function toFacilityDetail({ facility, areas, contacts, scoreRows }) {
       facility.address_line_2,
       `${facility.city}, ${facility.state_code}${facility.postal_code ? ` ${facility.postal_code}` : ''}`
     ].filter(Boolean),
-    website: webLink(facility.primary_website),
+    website: websiteIsSample ? null : website,
+    websiteIsSample,
     phone: facility.primary_phone,
     ratingLabel,
     ratingClass: formatRatingBadgeClass(rating),
@@ -50,10 +60,10 @@ function toFacilityDetail({ facility, areas, contacts, scoreRows }) {
       };
     }),
     contacts: contacts.filter((contact) => contact.contact_name || contact.email || contact.phone),
-    reasons: ratingLabel ? scoreRows.filter((row) => row.reason_label).map((row) => ({
-      label: row.reason_label,
-      source: webLink(row.source_url)
-    })) : []
+    reasons: ratingLabel ? scoreRows.filter((row) => row.reason_label).map((row) => {
+      const source = webLink(row.source_url);
+      return { label: row.reason_label, source: demoMode && isSampleLink(source) ? null : source };
+    }) : []
   };
 }
 
