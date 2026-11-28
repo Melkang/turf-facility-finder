@@ -517,46 +517,6 @@
 		color: inherit;
 	}
 
-	.facility-detail {
-		max-inline-size: 52rem;
-		overflow-wrap: anywhere;
-	}
-
-	.facility-detail > * + *,
-	.facility-detail section > * + *,
-	.facility-detail-heading > * + * {
-		margin-block-start: var(--space-3);
-	}
-
-	.facility-detail > section {
-		margin-block-start: var(--space-5);
-	}
-
-	.facility-detail-heading address {
-		font-style: normal;
-	}
-
-	.facility-detail-outreach,
-	.facility-area {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-4);
-	}
-
-	.facility-detail-list {
-		list-style: none;
-		padding: 0;
-	}
-
-	.facility-detail-list > li {
-		padding-block: var(--space-3);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-	}
-
-	.facility-area {
-		justify-content: space-between;
-	}
-
 	.results-sort-select {
 		width: auto;
 		min-inline-size: 5.5rem;
@@ -1320,6 +1280,124 @@
 		min-inline-size: 2.25rem;
 		color: var(--text-muted);
 		font-size: var(--font-size-sm);
+	}
+
+	/* ----- facility detail ----- */
+
+	.facility-detail-page {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.facility-detail {
+		flex: 1;
+		max-inline-size: 74rem;
+		overflow-wrap: anywhere;
+	}
+
+	.facility-detail-back {
+		margin-block-end: var(--space-4);
+	}
+
+	.facility-detail-panel {
+		min-inline-size: 0;
+		padding: var(--space-4);
+		background: var(--background-surface);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-md);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.facility-detail-heading,
+	.facility-detail-content,
+	.facility-detail-sidebar {
+		display: grid;
+		align-items: start;
+		gap: var(--space-4);
+	}
+
+	.facility-detail-heading {
+		padding: clamp(var(--space-4), 4vw, var(--space-6));
+	}
+
+	.facility-detail-content {
+		margin-block-start: var(--space-4);
+	}
+
+	.facility-detail-heading h1 {
+		font-size: clamp(1.75rem, 4.5vw, 3rem);
+	}
+
+	.facility-detail-panel h2 {
+		margin-block-end: var(--space-3);
+		font-size: var(--font-size-lg);
+	}
+
+	.facility-detail-panel h3,
+	.facility-area-size {
+		font-size: var(--font-size-regular);
+		font-weight: 700;
+	}
+
+	.facility-detail-intro,
+	.facility-detail-outreach {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-1);
+	}
+
+	.facility-detail-type {
+		color: var(--text-brand);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+	}
+
+	.facility-detail-muted {
+		color: var(--text-muted);
+	}
+
+	.facility-detail-outreach {
+		padding-block-start: var(--space-3);
+		border-block-start: 1px solid var(--border-color);
+	}
+
+	.facility-detail-outreach address {
+		display: grid;
+		font-style: normal;
+	}
+
+	.facility-detail-outreach .btn {
+		margin-block-start: var(--space-1);
+	}
+
+	.facility-detail-list > li {
+		padding-block: var(--space-3);
+		border-block-start: 1px solid var(--border-color);
+	}
+
+	.facility-detail-list > li:last-child {
+		padding-block-end: 0;
+	}
+
+	.facility-area {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-1) var(--space-4);
+	}
+
+	@media (width >= 56rem) {
+		.facility-detail-heading:has(.facility-detail-outreach),
+		.facility-detail-content:has(.facility-detail-sidebar) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		}
+
+		.facility-detail-outreach {
+			padding-block-start: 0;
+			padding-inline-start: var(--space-4);
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--border-color);
+		}
 	}
 
 	/* ----- saved-leads ----- */

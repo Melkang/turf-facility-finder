@@ -2,95 +2,110 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, viewport-fit=cover, initial-scale=1.0" />
     <title><%= detail ? detail.name : 'Facility unavailable' %> | Turf Facility Finder</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="facility-detail-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header class="site-header">
-        <div class="container">
-            <div class="site-branding">
-                <a href="/" class="site-logo">
-                    <img src="/assets/images/turf-facility-finder-logo.svg" alt="Turf Facility Finder"
-                        width="220" height="55">
-                </a>
-            </div>
-        </div>
-    </header>
+    <%- include('partials/site-header', { includeSavedLeadsNav: false }) %>
+
     <main id="main-content" class="facility-detail section container">
-        <a class="facility-detail-back" href="<%= backHref %>">← Back to results</a>
+        <a class="btn btn--secondary facility-detail-back" href="<%= backHref %>">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 19-7-7 7-7M5 12h14" />
+            </svg>
+            Back to results
+        </a>
         <% if (!detail) { %>
-            <h1><%= message %></h1>
+            <header class="facility-detail-panel facility-detail-heading">
+                <h1><%= message %></h1>
+            </header>
         <% } else { %>
-            <header class="facility-detail-heading">
-                <p><%= detail.type %></p>
-                <h1><%= detail.name %></h1>
-                <% if (detail.organization !== detail.name) { %><p><%= detail.organization %></p><% } %>
-                <% if (detail.typeDescription) { %><p><%= detail.typeDescription %></p><% } %>
-                <address>
-                    <% detail.addressLines.forEach((line) => { %><div><%= line %></div><% }); %>
-                </address>
-                <% if (detail.phone || detail.website) { %>
-                    <p class="facility-detail-outreach">
-                        <% if (detail.phone) { %><span><%= detail.phone %></span><% } %>
-                        <% if (detail.website) { %><a href="<%= detail.website %>">Facility website</a><% } %>
-                    </p>
-                <% } %>
+            <header class="facility-detail-panel facility-detail-heading">
+                <div class="facility-detail-intro">
+                    <p class="facility-detail-type"><%= detail.type %></p>
+                    <h1><%= detail.name %></h1>
+                    <% if (detail.organization && detail.organization !== detail.name) { %>
+                        <p class="facility-detail-muted"><%= detail.organization %></p>
+                    <% } %>
+                    <% if (detail.typeDescription) { %><p><%= detail.typeDescription %></p><% } %>
+                    <% if (detail.ratingLabel) { %>
+                        <p><span class="badge <%= detail.ratingClass %>"><%= detail.ratingLabel %> opportunity</span></p>
+                    <% } %>
+                </div>
+                <div class="facility-detail-outreach">
+                    <address>
+                        <% detail.addressLines.forEach((line) => { %><span><%= line %></span><% }); %>
+                    </address>
+                    <% if (detail.phone) { %><p><%= detail.phone %></p><% } %>
+                    <% if (detail.website) { %>
+                        <a class="btn btn--secondary" href="<%= detail.website %>">Facility website</a>
+                    <% } %>
+                </div>
             </header>
 
-            <section aria-labelledby="areas-title">
-                <h2 id="areas-title">Facility areas</h2>
-                <% if (detail.areas.length) { %>
-                    <ul class="facility-detail-list" role="list">
-                        <% detail.areas.forEach((area) => { %>
-                            <li class="facility-area">
-                                <span><strong><%= area.name %></strong><br><%= area.description %></span>
-                                <span><%= area.size === 'Size unknown' ? area.size : 'Est. ' + area.size %></span>
-                            </li>
-                        <% }); %>
-                    </ul>
-                <% } else { %>
-                    <p>No areas recorded for this facility.</p>
-                <% } %>
-            </section>
-
-            <% if (detail.ratingLabel) { %>
-                <section aria-labelledby="reasons-title">
-                    <h2 id="reasons-title">Why this lead?</h2>
-                    <p><span class="badge <%= detail.ratingClass %>"><%= detail.ratingLabel %> opportunity</span></p>
-                    <% if (detail.reasons.length) { %>
+            <div class="facility-detail-content">
+                <section class="facility-detail-panel" aria-labelledby="areas-title">
+                    <h2 id="areas-title">Facility areas</h2>
+                    <% if (detail.areas.length) { %>
                         <ul class="facility-detail-list" role="list">
-                            <% detail.reasons.forEach((reason) => { %>
-                                <li>
-                                    <% if (reason.source) { %>
-                                        <a href="<%= reason.source %>"><%= reason.label %></a>
-                                    <% } else { %><%= reason.label %><% } %>
+                            <% detail.areas.forEach((area) => { %>
+                                <li class="facility-area">
+                                    <div>
+                                        <h3><%= area.name %></h3>
+                                        <p class="facility-detail-muted"><%= area.description %></p>
+                                    </div>
+                                    <p class="facility-area-size"><%= area.size === 'Size unknown' ? area.size : 'Est. ' + area.size %></p>
                                 </li>
                             <% }); %>
                         </ul>
+                    <% } else { %>
+                        <p>No areas recorded for this facility.</p>
                     <% } %>
                 </section>
-            <% } %>
 
-            <% if (detail.contacts.length) { %>
-                <section aria-labelledby="contacts-title">
-                    <h2 id="contacts-title">Contacts</h2>
-                    <ul class="facility-detail-list" role="list">
-                        <% detail.contacts.forEach((contact) => { %>
-                            <li>
-                                <% if (contact.contact_name || contact.job_title) { %>
-                                    <strong><%= contact.contact_name || contact.job_title %></strong>
-                                    <% if (contact.contact_name && contact.job_title) { %> · <%= contact.job_title %><% } %>
-                                <% } %>
-                                <% if (contact.email) { %><div><%= contact.email %></div><% } %>
-                                <% if (contact.phone) { %><div><%= contact.phone %></div><% } %>
-                            </li>
-                        <% }); %>
-                    </ul>
-                </section>
-            <% } %>
+                <% if (detail.reasons.length || detail.contacts.length) { %>
+                    <div class="facility-detail-sidebar">
+                        <% if (detail.reasons.length) { %>
+                            <section class="facility-detail-panel" aria-labelledby="reasons-title">
+                                <h2 id="reasons-title">Why this lead?</h2>
+                                <ul class="facility-detail-list" role="list">
+                                    <% detail.reasons.forEach((reason) => { %>
+                                        <li>
+                                            <% if (reason.source) { %>
+                                                <a href="<%= reason.source %>"><%= reason.label %></a>
+                                            <% } else { %><%= reason.label %><% } %>
+                                        </li>
+                                    <% }); %>
+                                </ul>
+                            </section>
+                        <% } %>
+
+                        <% if (detail.contacts.length) { %>
+                            <section class="facility-detail-panel" aria-labelledby="contacts-title">
+                                <h2 id="contacts-title">Contacts</h2>
+                                <ul class="facility-detail-list" role="list">
+                                    <% detail.contacts.forEach((contact) => { %>
+                                        <li>
+                                            <% if (contact.contact_name || contact.job_title) { %>
+                                                <strong><%= contact.contact_name || contact.job_title %></strong>
+                                                <% if (contact.contact_name && contact.job_title) { %> · <%= contact.job_title %><% } %>
+                                            <% } %>
+                                            <% if (contact.email) { %><div><%= contact.email %></div><% } %>
+                                            <% if (contact.phone) { %><div><%= contact.phone %></div><% } %>
+                                        </li>
+                                    <% }); %>
+                                </ul>
+                            </section>
+                        <% } %>
+                    </div>
+                <% } %>
+            </div>
         <% } %>
     </main>
+
+    <%- include('partials/site-footer') %>
 </body>
 </html>
