@@ -4,7 +4,7 @@ Turf Facility Finder is a lead-discovery project for synthetic turf vendors.
 
 The application is intended to help vendors find animal-related facilities that may benefit from synthetic turf installation, replacement, expansion, or maintenance.
 
-Search by city, state code, ZIP, facility type, current surface, environment, area type, and minimum square footage. Surface, environment, and area type apply together to each area. The minimum uses the sum of recorded sizes across matching areas, and each facility appears once. The cards show matching square footage during area-filtered searches. Permanently closed facilities are hidden, and facilities with unknown operating status remain visible.
+Search by city, state code, ZIP, current surface, environment, and minimum square footage. Surface and environment apply together to each area. The minimum uses the sum of recorded sizes across matching areas, and each facility appears once. The cards show matching square footage during area-filtered searches. Facility and area classifications are available on the detail page. Permanently closed facilities are hidden, and facilities with unknown operating status remain visible.
 
 ## Project Status
 

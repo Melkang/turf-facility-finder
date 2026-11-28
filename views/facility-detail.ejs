@@ -27,6 +27,7 @@
                 <p><%= detail.type %></p>
                 <h1><%= detail.name %></h1>
                 <% if (detail.organization !== detail.name) { %><p><%= detail.organization %></p><% } %>
+                <% if (detail.typeDescription) { %><p><%= detail.typeDescription %></p><% } %>
                 <address>
                     <% detail.addressLines.forEach((line) => { %><div><%= line %></div><% }); %>
                 </address>
@@ -44,7 +45,7 @@
                     <ul class="facility-detail-list" role="list">
                         <% detail.areas.forEach((area) => { %>
                             <li class="facility-area">
-                                <span><strong><%= area.name %></strong><br><%= area.environment %> · <%= area.surface %></span>
+                                <span><strong><%= area.name %></strong><br><%= area.description %></span>
                                 <span><%= area.size === 'Size unknown' ? area.size : 'Est. ' + area.size %></span>
                             </li>
                         <% }); %>

@@ -9,6 +9,7 @@ const facility = {
   facility_name: 'Demo Dog Lodge',
   organization_name: 'Demo Canine',
   facility_type: 'Dog Boarding',
+  facility_type_description: 'Overnight dog care.',
   city: 'Easton',
   state_code: 'PA',
   primary_website: 'https://example.com'
@@ -19,8 +20,8 @@ test('detail shows separately measured areas and rejects unsafe evidence links',
     facility,
     contacts: [],
     areas: [
-      { area_name: 'Outdoor Yard', environment_type: 'outdoor', surface_type: 'grass', estimated_area_sqft: 3000 },
-      { area_name: 'Indoor Run', environment_type: 'indoor', surface_type: 'synthetic_turf', estimated_area_sqft: null }
+      { area_name: 'Outdoor Yard', area_type: 'play_yard', environment_type: 'outdoor', surface_type: 'grass', estimated_area_sqft: 3000 },
+      { area_name: 'Indoor Run', area_type: 'exercise_run', environment_type: 'indoor', surface_type: 'synthetic_turf', estimated_area_sqft: null }
     ],
     scoreRows: [
       { rating: 'high', reason_label: 'Worn grass', source_url: 'javascript:alert(1)' }
@@ -30,8 +31,9 @@ test('detail shows separately measured areas and rejects unsafe evidence links',
   const html = await ejs.renderFile(path.join(__dirname, '../views/facility-detail.ejs'), {
     detail, backHref, message: null
   });
-  assert.match(html, /Outdoor Yard[\s\S]*Outdoor · Grass[\s\S]*Est\. 3,000 sq ft/);
-  assert.match(html, /Indoor Run[\s\S]*Indoor · Synthetic Turf[\s\S]*Size unknown/);
+  assert.match(html, /Dog Boarding[\s\S]*Overnight dog care\./);
+  assert.match(html, /Outdoor Yard[\s\S]*Play yard · Outdoor · Grass[\s\S]*Est\. 3,000 sq ft/);
+  assert.match(html, /Indoor Run[\s\S]*Exercise run · Indoor · Synthetic Turf[\s\S]*Size unknown/);
   assert.match(html, /High opportunity[\s\S]*Worn grass/);
   assert.match(html, /href="\/\?surfaceType=grass&amp;sortBy=area-asc#results"/);
   assert.doesNotMatch(html, /javascript:|id="contacts-title"/);

@@ -110,8 +110,10 @@ async function verifyFacilityList() {
     console.log('PASS: All facility-card values match the approved fixture.');
 
     const search = (query) => getFacilityRows(parseFacilitySearch(query));
-    const playYards = await search({ areaType: 'play_yard' });
-    assert.equal(playYards.filter((row) => Number(row.facility_id) === 4001).length, 1);
+    const allentown = await search({ location: 'Allentown', minAreaSqft: '15000' });
+    assert.deepEqual(allentown.map((row) => [Number(row.facility_id), Number(row.displayed_area_sqft)]), [
+      [4001, 15500]
+    ]);
 
     const indoorGrass = await search({ surfaceType: 'grass', environmentType: 'indoor' });
     assert.deepEqual(indoorGrass, []);
@@ -125,6 +127,8 @@ async function verifyFacilityList() {
 
     const easton = await getFacilityDetail('4002');
     assert.equal(easton.facility.city, 'Easton');
+    assert.ok(easton.facility.facility_type_description);
+    assert.deepEqual(easton.areas.map((area) => area.area_type), ['exercise_run', 'relief_area']);
     assert.deepEqual(easton.areas.map((area) => [area.surface_type, Number(area.estimated_area_sqft)]), [
       ['mixed', 8500], ['synthetic_turf', 1800]
     ]);

@@ -1,7 +1,7 @@
 const path = require('node:path');
 const express = require('express');
 
-const { getFacilityRows, getFacilityTypes, getFacilityDetail } = require('./facility-repository');
+const { getFacilityRows, getFacilityDetail } = require('./facility-repository');
 const { toFacilityCard } = require('./facility-card');
 const { toFacilityDetail } = require('./facility-detail');
 const { facilitySearchQuery, hasAreaFilters, parseFacilitySearch, searchOptions } = require('./facility-search');
@@ -18,16 +18,12 @@ app.get('/', async (request, response) => {
   const page = { filters, searchOptions, areaFiltered: hasAreaFilters(filters), searchQuery: facilitySearchQuery(filters) };
 
   try {
-    const [rows, facilityTypes] = await Promise.all([
-      getFacilityRows(filters),
-      getFacilityTypes()
-    ]);
+    const rows = await getFacilityRows(filters);
     const facilities = rows.map(toFacilityCard);
 
     response.render('index', {
       ...page,
       facilities,
-      facilityTypes,
       loadError: null
     });
   } catch (error) {
@@ -39,7 +35,6 @@ app.get('/', async (request, response) => {
     response.status(500).render('index', {
       ...page,
       facilities: [],
-      facilityTypes: [],
       loadError: 'Facility information could not be loaded. Please try again later.'
     });
   }

@@ -61,16 +61,6 @@
                         </div>
 
                         <div class="form-field">
-                            <label for="facility-type">Facility type</label>
-                            <select id="facility-type" name="facilityType">
-                                <option value="">Any facility type</option>
-                                <% facilityTypes.forEach((type) => { %>
-                                    <option value="<%= type.facility_type_id %>" <%= filters.facilityType === String(type.facility_type_id) ? 'selected' : '' %>><%= type.type_name %></option>
-                                <% }); %>
-                            </select>
-                        </div>
-
-                        <div class="form-field">
                             <label for="surface-type">Current surface</label>
                             <select id="surface-type" name="surfaceType">
                                 <option value="">Any surface</option>
@@ -86,16 +76,6 @@
                                 <option value="">Any environment</option>
                                 <% searchOptions.environmentOptions.forEach((option) => { %>
                                     <option value="<%= option.value %>" <%= filters.environmentType === option.value ? 'selected' : '' %>><%= option.label %></option>
-                                <% }); %>
-                            </select>
-                        </div>
-
-                        <div class="form-field">
-                            <label for="area-type">Area type</label>
-                            <select id="area-type" name="areaType">
-                                <option value="">Any area type</option>
-                                <% searchOptions.areaTypeOptions.forEach((option) => { %>
-                                    <option value="<%= option.value %>" <%= filters.areaType === option.value ? 'selected' : '' %>><%= option.label %></option>
                                 <% }); %>
                             </select>
                         </div>

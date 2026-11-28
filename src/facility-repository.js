@@ -77,8 +77,7 @@ function buildFacilityListQuery(filters = parseFacilitySearch()) {
 
   for (const [column, value] of [
     ['surface_type', filters.databaseSurfaceType],
-    ['environment_type', filters.environmentType],
-    ['area_type', filters.areaType]
+    ['environment_type', filters.environmentType]
   ]) {
     if (value) {
       areaConditions.push(`${column} = ?`);
@@ -118,11 +117,6 @@ function buildFacilityListQuery(filters = parseFacilitySearch()) {
       params.push(location);
     }
   }
-  if (filters.facilityType) {
-    conditions.push('f.facility_type_id = CAST(? AS UNSIGNED)');
-    params.push(filters.facilityType);
-  }
-
   const nameOrder = 'f.facility_name ASC, f.facility_id ASC';
   const areaOrder = {
     'area-asc': `${sizeColumn} IS NULL, ${sizeColumn} ASC, ${nameOrder}`,
@@ -144,19 +138,12 @@ async function getFacilityRows(filters) {
   return rows;
 }
 
-async function getFacilityTypes() {
-  const pool = require('./db');
-  const [rows] = await pool.execute(
-    'SELECT facility_type_id, type_name FROM facility_types ORDER BY type_name'
-  );
-  return rows;
-}
-
 async function getFacilityDetail(facilityId) {
   const pool = require('./db');
   const [facilities] = await pool.execute(`
     SELECT f.facility_name, f.primary_phone, f.primary_website, o.organization_name,
-      ft.type_name AS facility_type, a.address_line_1, a.address_line_2,
+      ft.type_name AS facility_type, ft.description AS facility_type_description,
+      a.address_line_1, a.address_line_2,
       a.city, a.state_code, a.postal_code
     FROM facilities AS f
     JOIN organizations AS o ON o.organization_id = f.organization_id
@@ -196,6 +183,5 @@ async function getFacilityDetail(facilityId) {
 module.exports = {
   buildFacilityListQuery,
   getFacilityRows,
-  getFacilityTypes,
   getFacilityDetail
 };
